@@ -22,7 +22,11 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 - Usage data, crash reports, studies and remote changes by Mozilla are off, and so are the welcome pages that ask about them.
 - Sponsored shortcuts, stories and Mozilla's VPN offer are off.
 - Settings for what is switched off, and Mozilla's choice of app icons, are hidden.
-- The About page says what the app is based on.
+- The About page says what the app is based on, and its links open our pages, not Mozilla's.
+- It looks like the rest of Etesian: colours, corners, switches and the menu's sign, with the address bar at the bottom.
+- Page summaries (shaking the phone) are off: they need Mozilla's own service.
+- It asks which search engine to use at the first start, with none chosen beforehand.
+- Searches carry no partner codes, for any search engine of Mozilla's list.
 <!-- /changes -->
 
 What works less well than in Firefox:
@@ -30,13 +34,21 @@ What works less well than in Firefox:
 <!-- missing -->
 - Websites can't send notifications while the app is closed: that needs Mozilla's key for Google's message service.
 - Passkeys may not work: Google and password apps only accept browsers on their own lists.
-- The browser doesn't know which country you are in, so it doesn't choose a search engine by country.
 - Mozilla can't switch off a faulty part from afar, as it can in Firefox; a correction comes with the next version.
+- Dangerous sites are checked with the key inside Mozilla's ready-made engine, which is Mozilla's and could stop working for us.
 - A new version comes after Mozilla's, once it has been built and tested.
 <!-- /missing -->
 
-Pages, security and the engine are Mozilla's work, and so is most of what you see. The same lists are in the app, under
-Settings, About.
+Pages, security and the engine are Mozilla's work, and so is most of what you see. The same lists are in the app, at the
+end of the About page. [`PRIVACY.md`](PRIVACY.md) says whom the app talks to.
+
+## Versions
+
+A release has Mozilla's number, so it is plain which security corrections are in it: `162.0.2` is made from Firefox
+162.0.2, and `162.0.2-2` is a second one from the same Firefox with a change of our own. Every two hours GitHub looks for
+a new Firefox, and if every patch applies and the build passes its checks, our release follows the same day by itself.
+Each release has an APK for phones (`EtesianBrowser-<version>-arm64.apk`) and one for PCs and emulators (`-x86_64.apk`),
+signed with the Etesian app key, with a SHA-256 file beside each.
 
 ## Building
 
@@ -55,6 +67,12 @@ tools/build.sh        # the APKs, in work/apk
 - A change to Mozilla's code: run `tools/fetch.sh`, change the files in `work/src`, then `tools/regen.sh <patch name>`.
   Say what it does in `changes.txt` and run `tools/check-docs.py --write`.
 - Names, icon and pictures: `brand/`. `tools/brand.py` writes the texts and pictures that replace Mozilla's.
+- The look: the colours are in `brand/colors.txt`, one line for each role with light, dark and private browsing; the few
+  others are in `brand/res`, and what Compose keeps in code is in `brand/kotlin`. `0005-etesian-look.patch` only connects them.
+- Code of our own: `brand/kotlin`, with a folder for each of Mozilla's modules that gets some. The page that asks for the
+  search engine is `app/SearchChoice.kt`; what stays in a search address is listed in `feature-search/NoPartnerCodes.kt`.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat` and `fix` make a release. `npm install`
+  sets up the hook that checks them, and `tools/test-scripts.sh` tests the scripts that the workflows decide with.
 - A newer Firefox: `tools/upstream.sh` finds it, checks that the patches apply and writes it into `upstream.lock`.
 
 ## Licence

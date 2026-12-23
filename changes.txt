@@ -5,9 +5,13 @@ brand | It has its own name, icon and app id, and Mozilla's names, logos and dra
 0001-no-data-to-mozilla.patch | Usage data, crash reports, studies and remote changes by Mozilla are off, and so are the welcome pages that ask about them.
 0002-no-adverts-on-the-home-page.patch | Sponsored shortcuts, stories and Mozilla's VPN offer are off.
 0003-settings-without-mozilla-only-rows.patch | Settings for what is switched off, and Mozilla's choice of app icons, are hidden.
-0004-about-page.patch | The About page says what the app is based on.
+0004-about-page.patch | The About page says what the app is based on, and its links open our pages, not Mozilla's.
+0005-etesian-look.patch | It looks like the rest of Etesian: colours, corners, switches and the menu's sign, with the address bar at the bottom.
+0006-no-page-summaries.patch | Page summaries (shaking the phone) are off: they need Mozilla's own service.
+0007-ask-for-the-search-engine.patch | It asks which search engine to use at the first start, with none chosen beforehand.
+0008-no-partner-codes.patch | Searches carry no partner codes, for any search engine of Mozilla's list.
 missing | Websites can't send notifications while the app is closed: that needs Mozilla's key for Google's message service.
 missing | Passkeys may not work: Google and password apps only accept browsers on their own lists.
-missing | The browser doesn't know which country you are in, so it doesn't choose a search engine by country.
 missing | Mozilla can't switch off a faulty part from afar, as it can in Firefox; a correction comes with the next version.
+missing | Dangerous sites are checked with the key inside Mozilla's ready-made engine, which is Mozilla's and could stop working for us.
 missing | A new version comes after Mozilla's, once it has been built and tested.

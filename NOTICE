@@ -12,7 +12,8 @@ notices in Mozilla's files are left as they are.
 
 The icon (brand/res) is the icon of Jelly, the browser of LineageOS: (c) The LineageOS Project, Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0), from https://github.com/LineageOS/android_packages_apps_Jelly. The logo
-inside the app is the star of that icon in other sizes and colours.
+inside the app is the star of that icon in other sizes and colours. The sign of the menu (mozac_ic_app_menu_24.xml) is
+Jelly's too.
 
 Firefox, Mozilla and their logos are trademarks of the Mozilla Foundation. Etesian Browser and Etesian are not
 officially associated with Mozilla or its products.

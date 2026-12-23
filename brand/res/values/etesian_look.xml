@@ -35,6 +35,25 @@
     <dimen name="material_dialog_corner_radius">10dp</dimen>
     <dimen name="m3_sys_shape_corner_value_extra_large">10dp</dimen>
     <dimen name="bottom_sheet_corner_radius_28dp">10dp</dimen>
+    <!-- Page titles: thin, as in Etesian's other apps. The headings between settings: in the accent colour. -->
+    <style name="AppBarTitleTextStyle">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="fontFamily">sans-serif-light</item>
+    </style>
+    <style name="PreferenceSectionHeader" parent="AcornHeadline8">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+    <!-- The site icons of the history: this widget is used for nothing else. -->
+    <style name="Widget.MaterialComponents.ShapeableImageView" parent="android:Widget">
+        <item name="strokeColor">@android:color/transparent</item>
+        <item name="shapeAppearance">@style/EtesianSiteIcon</item>
+    </style>
+    <style name="EtesianSiteIcon" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">32%</item>
+    </style>
     <!-- Every Material button in the older screens. -->
     <style name="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" parent="">
         <item name="cornerFamily">rounded</item>

@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.compose.content
@@ -113,6 +114,7 @@ private fun SearchChoicePage(engines: List<SearchEngine>, onChoose: (SearchEngin
                 Text(
                     text = stringResource(R.string.etesian_search_title),
                     modifier = Modifier.semantics { heading() },
+                    fontWeight = FontWeight.Light,
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 Spacer(Modifier.height(12.dp))

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Beside "Sign in" in the settings: upstream's plain sign of an account, in place of its large violet one. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/mozac_ic_avatar_circle_fill_24"
+    android:inset="14dp" />

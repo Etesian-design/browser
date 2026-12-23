@@ -134,6 +134,23 @@ index 1b652a321..39dc7bd61 100644
  
  private const val CFR_GRADIENT_ANGLE = 135f
  private const val ACCENT_GRADIENT_ANGLE = 96f
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornTypography.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornTypography.kt
+index 1e6ad2294..08ca7377d 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornTypography.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornTypography.kt
+@@ -87,9 +87,9 @@ val defaultTypography =
+     AcornTypography(
+         headline5 =
+             DefaultTextStyle.copy(
+-                fontSize = 24.sp,
+-                fontWeight = FontWeight.W400,
+-                letterSpacing = 0.18.sp,
++                fontSize = 26.sp,
++                fontWeight = FontWeight.W300,
++                letterSpacing = 0.sp,
+                 lineHeight = 32.sp,
+             ),
+         headline6 =
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
 index dc1dd162f..99e7e31e7 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
@@ -186,6 +203,57 @@ index 4b87f024a..c12e6e296 100644
                      contentDescription = R.string.content_description_menu,
                      highlighted =
                          BrowserMenuConfiguration.hasNotificationToShow(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt
+index 71907d12a..1b2124819 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt
+@@ -31,9 +31,10 @@ import androidx.compose.foundation.lazy.LazyRow
+ import androidx.compose.foundation.lazy.itemsIndexed
+ import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.foundation.selection.selectableGroup
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.foundation.systemGestureExclusion
+ import androidx.compose.material3.Icon
++import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+@@ -418,7 +419,7 @@ private fun TabItem(
+             if (state.isSelected) {
+                 BorderStroke(
+                     width = 1.dp,
+-                    brush = FirefoxTheme.gradients.tabOutline.brush,
++                    color = MaterialTheme.colorScheme.outlineVariant,
+                 )
+             } else {
+                 null
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt
+index f3e0d4b94..a7c580839 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt
+@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.SolidColor
++import mozilla.components.compose.base.etesianChrome
++import mozilla.components.compose.base.etesianOpenTab
+ import org.mozilla.fenix.wallpapers.WallpaperTheme
+ 
+ /**
+@@ -64,10 +66,10 @@ data class TabStripColors(
+         @Composable
+         fun default() =
+             TabStripColors(
+-                backgroundBrush = SolidColor(MaterialTheme.colorScheme.surface),
++                backgroundBrush = etesianChrome(),
+                 tabItemBackgroundColors =
+                     TabColors(
+-                        activeColor = MaterialTheme.colorScheme.surface,
++                        activeColor = etesianOpenTab(),
+                         inactiveColor = Color.Transparent,
+                     ),
+                 tabItemContentColors = defaultTabItemContentColors(),
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
 index a27e4cbf0..d53bbf599 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
@@ -212,6 +280,26 @@ index 2338573bd..931c3ad86 100644
                  contentDescription = R.string.content_description_menu,
                  onClick = MenuClicked,
              )
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
+index 10d2a08d5..3314ac75c 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
+@@ -26,13 +26,14 @@ import androidx.compose.ui.unit.dp
+ import mozilla.components.browser.icons.IconRequest
+ import mozilla.components.browser.icons.compose.Placeholder
+ import mozilla.components.browser.icons.compose.WithIcon
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.PreviewThemeProvider
+ import mozilla.components.compose.base.theme.Theme
+ import mozilla.components.compose.base.utils.inComposePreview
+ import org.mozilla.fenix.components.components
+ import org.mozilla.fenix.theme.FirefoxTheme
+ 
+-internal val FAVICON_ROUNDED_CORNER_SHAPE = RoundedCornerShape(2.dp)
++internal val FAVICON_ROUNDED_CORNER_SHAPE = EtesianSquircle
+ 
+ /**
+  * Load and display the favicon of a particular website.
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
 index f562642a5..a474d21be 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
@@ -238,3 +326,81 @@ index ffb0b6965..a9275fd96 100644
                      contentDescription = R.string.content_description_menu,
                      highlighted = highlighted,
                      onClick = MenuClicked(source),
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
+index 7382b10bd..6086d9f96 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
+@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+ import androidx.compose.foundation.layout.wrapContentSize
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.ButtonDefaults
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
+index d30c78a2a..d191c57a5 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
+@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.Icon
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
+index a5d0312e7..10cccdc8e 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
+@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.width
+ import androidx.compose.foundation.lazy.grid.GridCells
+ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+ import androidx.compose.foundation.lazy.grid.items
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.Icon
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt
+index b80504d3b..8770325ba 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt
+@@ -25,7 +25,7 @@ import androidx.compose.foundation.lazy.LazyListState
+ import androidx.compose.foundation.lazy.LazyRow
+ import androidx.compose.foundation.lazy.items
+ import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.Composable
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
+index 126baf607..66e8a0031 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
+@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.AlertDialog
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt
+index 54e6f1244..5df9d5814 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt
+@@ -21,7 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.LazyListScope
+ import androidx.compose.foundation.lazy.itemsIndexed
+ import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.MaterialTheme

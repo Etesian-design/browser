@@ -1,6 +1,6 @@
-# Pictures of upstream that show Mozilla's logos or its fox, or other companies' marks. tools/brand.py puts an empty
-# picture in their place, unless brand/res has one of the same name. Every picture whose name says fox, kit or firefox is
-# taken out anyway, also when upstream adds it later. "keep" names pictures that only sound like it.
+# Pictures and animations of upstream that show Mozilla's logos or its fox, or other companies' marks. tools/brand.py
+# puts an empty one in their place, unless brand/res has a picture of the same name. Everything whose name says fox, kit
+# or firefox is taken out anyway, also when upstream adds it later. "keep" names pictures that only sound like it.
 keep  firefox_pictorgram_shield_check_rgb_2
 empty ic_wordmark_text_*
 empty ic_onboarding_*
@@ -19,7 +19,7 @@ empty delete_me
 empty microsurvey_success
 empty protection_panel_not_*
 empty review_prompt_*
-empty terms_of_use_hero
+empty terms_of_use_hero*
 empty fenix_search_widget
 empty *search_bar*widget_preview
 empty team_badge_*

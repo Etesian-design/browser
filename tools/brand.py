@@ -20,6 +20,8 @@ HEAD = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/brand.py -
 EMPTY = (HEAD + f'<vector xmlns:android="{ANDROID}" android:width="1dp" android:height="1dp" '
          'android:viewportWidth="1" android:viewportHeight="1">\n'
          '    <path android:fillColor="#00000000" android:pathData="M0,0h1v1h-1z" />\n</vector>\n')
+# The same for an animation (Lottie).
+STILL = '{"v":"5.7.0","fr":1,"ip":0,"op":1,"w":1,"h":1,"ddd":0,"assets":[],"layers":[]}\n'
 LOOKS_LIKE_A_LOGO = re.compile(r"(^|_)(fox|kit|firefox)(_|$)")
 STRING = re.compile(r'<string\s+([^>]*?)name="([^"]+)"([^>]*)>(.*?)</string>', re.S)
 
@@ -51,18 +53,19 @@ def pictures(src, out):
     own = {p.stem for p in (BRAND / "res").glob("drawable*/*")}
     used, count = set(), 0
     for folder in resource_folders(src):
-        for file in folder.glob("drawable*/*"):
+        for file in [*folder.glob("drawable*/*"), *folder.glob("raw*/*.json")]:
             name = file.name.split(".")[0]
+            animation = file.suffix == ".json"
             matching = [p for p in empty if fnmatch.fnmatchcase(name, p)]
             used.update(matching)
             if name in keep or not (matching or name in own or LOOKS_LIKE_A_LOGO.search(name)):
                 continue
             # The same folder name: a picture for one screen density wins over a general one, also over ours.
-            target = out / "res" / file.parent.name / f"{name}.xml"
+            target = out / "res" / file.parent.name / f"{name}{'.json' if animation else '.xml'}"
             if target.exists():
                 continue
             ours = next((BRAND / "res").glob(f"drawable*/{name}.xml"), None)
-            write(target, ours.read_text() if ours else EMPTY)
+            write(target, STILL if animation else ours.read_text() if ours else EMPTY)
             count += 1
     for pattern in set(empty) - used:
         print(f"brand/images.txt: nothing in upstream is called {pattern} any more", file=sys.stderr)

@@ -1,0 +1,18 @@
+Etesian Browser
+The scripts, patches and texts of this repository are under the Mozilla Public License 2.0 (LICENSE).
+
+Based on, fetched when the app is built and not stored here:
+<!-- version -->
+Firefox for Android 162.0.2: https://github.com/mozilla-firefox/firefox/tree/FIREFOX-ANDROID_162_0_2_RELEASE
+GeckoView 162.0.20261218144139: https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-omni/162.0.20261218144139/
+<!-- /version -->
+Both (c) Mozilla and its contributors, Mozilla Public License 2.0. Firefox includes the work of many others under their
+own licences: the app shows them all under Settings, About, Licensing information and Libraries that we use. The
+notices in Mozilla's files are left as they are.
+
+The icon (brand/res) is the icon of Jelly, the browser of LineageOS: (c) The LineageOS Project, Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0), from https://github.com/LineageOS/android_packages_apps_Jelly. The logo
+inside the app is the star of that icon in other sizes and colours.
+
+Firefox, Mozilla and their logos are trademarks of the Mozilla Foundation. Etesian Browser and Etesian are not
+officially associated with Mozilla or its products.

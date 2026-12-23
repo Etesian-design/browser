@@ -1,0 +1,57 @@
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
+index 1a9f9ca08..01a3dd7bd 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
+@@ -189,12 +189,21 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
+         binding.aboutText.text = aboutText
+         binding.aboutContent.text = content
+         binding.buildDate.text = buildDate
++        binding.etesianChanges.text = getString(R.string.etesian_about_changes)
+     }
+ 
+     private fun populateAboutList(): List<AboutPageItem> {
+         val context = requireContext()
+ 
+         return listOf(
++            AboutPageItem(
++                AboutItem.ExternalLink(LICENSING_INFO, getString(R.string.etesian_about_our_source_url)),
++                getString(R.string.etesian_about_our_source),
++            ),
++            AboutPageItem(
++                AboutItem.ExternalLink(LICENSING_INFO, getString(R.string.etesian_about_upstream_source_url)),
++                getString(R.string.etesian_about_upstream_source),
++            ),
+             AboutPageItem(
+                 AboutItem.ExternalLink(
+                     WHATS_NEW,
+diff --git a/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml b/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
+index 5074dedad..13e525f5a 100644
+--- a/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
++++ b/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
+@@ -76,6 +76,17 @@
+             app:layout_constraintWidth_percent="0.8"
+             tools:text="Monday 1/2 @ 5:00 PM" />
+ 
++        <TextView
++            android:id="@+id/etesian_changes"
++            style="@style/AboutHeaderContentText"
++            android:layout_width="0dp"
++            android:layout_height="wrap_content"
++            android:textIsSelectable="true"
++            app:layout_constraintEnd_toEndOf="parent"
++            app:layout_constraintStart_toStartOf="parent"
++            app:layout_constraintTop_toBottomOf="@id/build_date"
++            app:layout_constraintWidth_percent="0.8" />
++
+         <Space
+             android:id="@+id/space"
+             android:layout_width="0dp"
+@@ -83,7 +94,7 @@
+             app:layout_constraintBottom_toTopOf="@+id/divider"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+-            app:layout_constraintTop_toBottomOf="@+id/build_date"/>
++            app:layout_constraintTop_toBottomOf="@+id/etesian_changes"/>
+ 
+         <View
+             android:id="@+id/divider"

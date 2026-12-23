@@ -1,0 +1,25 @@
+# Pictures of upstream that show Mozilla's logos or its fox, or other companies' marks. tools/brand.py puts an empty
+# picture in their place, unless brand/res has one of the same name. Every picture whose name says fox, kit or firefox is
+# taken out anyway, also when upstream adds it later. "keep" names pictures that only sound like it.
+keep  firefox_pictorgram_shield_check_rgb_2
+empty ic_wordmark_text_*
+empty ic_onboarding_*
+empty nova_onboarding_*
+empty ic_launcher_foreground_*
+empty ic_cool
+empty ic_cuddling
+empty ic_flaming
+empty ic_minimal
+empty ic_momo
+empty ic_pixelated
+empty ic_pride
+empty ic_retro_2004
+empty bookmarks_folder_illustration
+empty delete_me
+empty microsurvey_success
+empty protection_panel_not_*
+empty review_prompt_*
+empty terms_of_use_hero
+empty fenix_search_widget
+empty *search_bar*widget_preview
+empty team_badge_*

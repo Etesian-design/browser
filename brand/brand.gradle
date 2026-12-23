@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: MPL-2.0
+// Given to Gradle as an init script by tools/build.sh, so that the app's identity needs no change in upstream's files.
+// It changes the release build of Firefox for Android (:app): the id, the two "send nothing" switches that upstream
+// has, and the folder of the release branding, which becomes the one that tools/brand.py wrote.
+def props = new Properties()
+new File(System.getenv('BROWSER_BRAND')).withInputStream { props.load(it) }
+def branding = System.getenv('BROWSER_BRANDING')
+
+gradle.beforeProject { project ->
+    if (project.path != ':app') return
+    project.pluginManager.withPlugin('com.android.application') {
+        // The licences of all libraries, for "Libraries that we use". Upstream adds them to Mozilla's own builds only.
+        project.pluginManager.apply('com.google.android.gms.oss-licenses-plugin')
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            def id = props.getProperty('id')
+            android.defaultConfig.applicationId = id
+            android.buildTypes.getByName('release') { type ->
+                type.applicationIdSuffix = null
+                def scheme = props.getProperty('scheme')
+                type.manifestPlaceholders['deepLinkScheme'] = scheme
+                type.buildConfigField 'String', 'DEEP_LINK_SCHEME', "\"$scheme\""
+                type.buildConfigField 'boolean', 'TELEMETRY', 'false'
+                type.buildConfigField 'boolean', 'CRASH_REPORTING', 'false'
+            }
+            android.sourceSets.getByName('release') { set ->
+                set.manifest.srcFile("$branding/AndroidManifest.xml")
+                set.res.setSrcDirs(["$branding/res"])
+            }
+        }
+    }
+}

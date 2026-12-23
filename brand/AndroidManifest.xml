@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Used in place of upstream's src/release/AndroidManifest.xml: without the user id shared with the installed Firefox,
+     without the marketing library's parts, and without the launcher icons made of Mozilla's logos
+     (tools/brand.py adds a line for each of those where it says ICONS). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="com.adjust.preinstall.READ_PERMISSION" tools:node="remove" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" tools:node="remove" />
+    <!-- Only for Mozilla's survey when Firefox is removed. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" tools:node="remove" />
+
+    <application>
+        <receiver android:name="com.adjust.sdk.AdjustPreinstallReferrerReceiver" tools:node="remove" />
+        <provider android:name="com.adjust.sdk.SystemLifecycleContentProvider" tools:node="remove" />
+        <!-- ICONS -->
+    </application>
+</manifest>

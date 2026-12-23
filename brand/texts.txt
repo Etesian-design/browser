@@ -1,0 +1,21 @@
+# In upstream's texts, in all languages, tools/brand.py writes "Etesian Browser" for "Firefox" where the app means itself.
+# The texts named here keep Mozilla's names, as they speak of Mozilla's own services and of other people's Firefox.
+fxa_received_tab_channel_description
+sync_connect_device_dialog
+sync_send_tab_empty_state_description
+synced_tabs_no_tabs
+sign_in_instructions
+sign_in_create_account_text
+onboarding_redesign_sync_title
+preferences_override_account_server
+preferences_account_default_name_2
+preference_search_address_bar_fx_suggest
+preference_search_learn_about_fx_suggest
+firefox_suggest_header
+preferences_show_search_optimization_cards
+ip_protection_*
+onboarding_redesign_tou_*
+nova_onboarding_tou_*
+firefox_relay
+mlpa_llm_provider_name
+mozac_*

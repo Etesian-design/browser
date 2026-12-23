@@ -1,0 +1,137 @@
+diff --git a/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt b/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
+index 2e1e37543..ba5bbed17 100644
+--- a/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
++++ b/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
+@@ -90,21 +90,7 @@ val SearchState.selectedOrDefaultSearchEngine: SearchEngine?
+                 }
+         }
+ 
+-        // Do we have a default search engine for the region of the user and is it available?
+-        if (regionDefaultSearchEngineId != null) {
+-            searchEngines
+-                .find { engine -> regionDefaultSearchEngineId == engine.id }
+-                ?.let {
+-                    return it
+-                }
+-        }
+-
+-        // Fallback: Use the first search engine in the list
+-        if (searchEngines.isNotEmpty()) {
+-            return searchEngines[0]
+-        }
+-
+-        // We couldn't find anything.
++        // Not the region's default: the user is asked (org.mozilla.fenix.etesian.SearchChoice).
+         return null
+     }
+ 
+diff --git a/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt b/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
+index 79b71e336..017bb6165 100644
+--- a/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
++++ b/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
+@@ -177,10 +177,8 @@ class TabIntentProcessor(
+             addNewTab(searchQuery, source)
+         } else {
+             // An external search intent can arrive before the search engine list has loaded.
+-            store.waitForSelectedOrDefaultSearchEngine { searchEngine ->
+-                if (searchEngine != null) {
+-                    newTabSearchUseCase(searchQuery, source)
+-                }
++            store.waitForSelectedOrDefaultSearchEngine {
++                newTabSearchUseCase(searchQuery, source)
+             }
+         }
+         return true
+diff --git a/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt b/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
+index 881622994..5a71f4d60 100644
+--- a/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
++++ b/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
+@@ -79,6 +79,7 @@ class SearchUseCases(
+ 
+             if (searchUrl == null) {
+                 logger.warn("No default search engine available to perform search")
++                SearchQuestion.ask { invoke(searchTerms, sessionId, it, flags, additionalHeaders, accessPoint) }
+                 return
+             }
+ 
+@@ -171,6 +172,9 @@ class SearchUseCases(
+ 
+             if (searchUrl == null) {
+                 logger.warn("No default search engine available to perform search")
++                SearchQuestion.ask {
++                    invoke(searchTerms, source, selected, it, parentSessionId, flags, additionalHeaders, accessPoint)
++                }
+                 return
+             }
+ 
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+index 7da500bd7..5beb78d06 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+@@ -688,6 +688,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+             translationsAIControllableFeatureRegistrar,
+             ipProtectionPrompter,
+             privacyReportNotificationScheduler,
++            org.mozilla.fenix.etesian.SearchChoice(this, firstStart = savedInstanceState == null),
+         )
+ 
+         addAboutHomeBinding(lifecycle)
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
+index 6d425f1a1..f0d1a5803 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
+@@ -320,7 +320,7 @@ class Core(
+ 
+     private val locationService: LocationService by lazy {
+         if (BuildConfig.MLS_TOKEN.isEmpty()) {
+-            LocationService.default()
++            org.mozilla.fenix.etesian.PhoneCountry(context)
+         } else {
+             MozillaLocationService(context, client, BuildConfig.MLS_TOKEN)
+         }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
+index 0cb787fdb..bff10d6da 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
+@@ -68,7 +68,12 @@ class FenixBrowserUseCases(
+         // has removed all of them, or we couldn't load any) we will pass searchTermOrURL to Gecko
+         // and let it try to load whatever was entered.
+         val isNavigation = !forceSearch && searchTermOrURL.isUrl()
+-        if (searchEngine == null || isNavigation) {
++        if (searchEngine == null && !isNavigation) {
++            // No search engine chosen yet: ask, then search.
++            mozilla.components.feature.search.SearchQuestion.ask {
++                loadUrlOrSearch(searchTermOrURL, newTab, private, true, it, flags, historyMetadata, additionalHeaders, accessPoint)
++            }
++        } else if (searchEngine == null || isNavigation) {
+             val url = if (isNavigation) searchTermOrURL.toNormalizedUrl() else searchTermOrURL
+             if (newTab) {
+                 tabsUseCases.addTab.invoke(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
+index 16d5ea1e2..f3ff76c44 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
+@@ -44,6 +44,10 @@ class SpeechProcessingIntentProcessor(
+                     searchEngine,
+                     intent.getStringExtra(SPEECH_PROCESSING).orEmpty(),
+                 )
++            } else {
++                mozilla.components.feature.search.SearchQuestion.ask {
++                    launchToBrowser(it, intent.getStringExtra(SPEECH_PROCESSING).orEmpty())
++                }
+             }
+         }
+ 
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+index a9275fd96..84e83bff8 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+@@ -366,7 +366,7 @@ class BrowserToolbarMiddleware(
+ 
+         observeBrowserSearchStateJob?.cancel()
+         observeBrowserSearchStateJob = browserStore.observeWhileActive {
+-            distinctUntilChangedBy { it.search.searchEngineShortcuts }
++            distinctUntilChangedBy { it.search.searchEngineShortcuts to it.search.userSelectedSearchEngineId }
+                 .collect {
+                     updateStartPageActions(
+                         store = store,

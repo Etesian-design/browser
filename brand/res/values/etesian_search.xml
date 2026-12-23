@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="etesian_search_title">Choose your search engine</string>
+    <string name="etesian_search_text">What you search for goes to this engine. So does what you type in the address field, to get suggestions; you can turn that off.\n\nThe order is random. No engine pays for its place here, and searches carry no partner codes. You can change your choice at any time under Settings, Search.</string>
+    <string name="etesian_search_done">Use this engine</string>
+
+    <!-- A page of our own over the app: the app's theme, not floating. -->
+    <style name="EtesianPageDialog" parent="NormalTheme">
+        <item name="android:windowIsFloating">false</item>
+    </style>
+</resources>

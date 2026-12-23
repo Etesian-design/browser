@@ -1,0 +1,13 @@
+diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
+index 0637966c5..69b2dbc18 100644
+--- a/mobile/android/fenix/app/nimbus.fml.yaml
++++ b/mobile/android/fenix/app/nimbus.fml.yaml
+@@ -218,7 +218,7 @@ features:
+       enabled:
+         type: Boolean
+         description: If true, shake to summarize will be enabled
+-        default: true
++        default: false
+     defaults:
+       - channel: developer
+         value:

@@ -1,0 +1,111 @@
+diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
+index 877b08276..e58ba3906 100644
+--- a/mobile/android/fenix/app/nimbus.fml.yaml
++++ b/mobile/android/fenix/app/nimbus.fml.yaml
+@@ -667,7 +667,7 @@ features:
+         description: >
+           Whether or not to enable tab strip.
+         type: Boolean
+-        default: true
++        default: false
+       allow-on-all-devices:
+         description: >
+           Experimental: When true, bypasses device restrictions and enables use on all devices.
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+index 5beb78d06..2fde7357d 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+@@ -688,6 +688,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+             translationsAIControllableFeatureRegistrar,
+             ipProtectionPrompter,
+             privacyReportNotificationScheduler,
++            org.mozilla.fenix.etesian.EtesianWindow(this),
+             org.mozilla.fenix.etesian.SearchChoice(this, firstStart = savedInstanceState == null),
+         )
+ 
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
+index b1eec0ca3..a6f743e53 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/CustomizationFragment.kt
+@@ -32,6 +32,7 @@ import org.mozilla.fenix.GleanMetrics.ToolbarSettings
+ import org.mozilla.fenix.R
+ import org.mozilla.fenix.components.toolbar.ToolbarPosition
+ import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
++import org.mozilla.fenix.etesian.setUpToolbarRows
+ import org.mozilla.fenix.ext.components
+ import org.mozilla.fenix.ext.isTallWindow
+ import org.mozilla.fenix.ext.isWideWindow
+@@ -74,7 +75,7 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
+ 
+         isOledThemeApplied = requireComponents.settings.shouldUseOledTheme
+ 
+-        setupPreferences(dynamicFeaturesStatus)
++        setUpToolbarRows { setupPreferences(dynamicFeaturesStatus) }
+     }
+ 
+     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+@@ -100,7 +101,7 @@ class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
+                     }
+                     .distinctUntilChanged()
+                     .collect { status ->
+-                        setupPreferences(status)
++                        setUpToolbarRows { setupPreferences(status) }
+                     }
+             }
+         }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
+index ea95d2d5c..d08bca990 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
+@@ -58,6 +58,8 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition
+ import org.mozilla.fenix.crashes.crashReportOption
+ import org.mozilla.fenix.debugsettings.addresses.EmptyAddressesDebugRegionRepository
+ import org.mozilla.fenix.debugsettings.addresses.SharedPrefsAddressesDebugRegionRepository
++import org.mozilla.fenix.etesian.EtesianWindow
++import org.mozilla.fenix.etesian.onDesktop
+ import org.mozilla.fenix.ext.TALL_SCREEN_HEIGHT_DP
+ import org.mozilla.fenix.ext.WIDE_SCREEN_WIDTH_DP
+ import org.mozilla.fenix.ext.components
+@@ -227,7 +229,7 @@ class Settings(
+     var toolbarTabStripShortcutKey: String by
+         stringPreference(
+             key = appContext.getPreferenceKey(R.string.pref_key_toolbar_tab_strip_shortcut),
+-            default = { ShortcutType.SHARE.value },
++            default = { ShortcutType.BOOKMARK.value },
+             persistDefaultIfNotExists = true,
+         )
+ 
+@@ -1634,7 +1636,7 @@ class Settings(
+             key = appContext.getPreferenceKey(R.string.pref_key_toolbar_bottom),
+             default = { FxNimbus.features.defaultBottomToolbar.value().enabled },
+             persistDefaultIfNotExists = true,
+-        )
++        ).onDesktop { false }
+ 
+     var shouldUseExpandedToolbar by
+         booleanPreference(
+@@ -1656,7 +1658,7 @@ class Settings(
+             key = appContext.getPreferenceKey(R.string.pref_key_tab_bar_bottom),
+             default = false,
+             persistDefaultIfNotExists = true,
+-        )
++        ).onDesktop { false }
+ 
+     val tabStripPosition: ToolbarPosition
+         get() =
+@@ -2307,13 +2309,13 @@ class Settings(
+             default =
+                 FxNimbus.features.tabStrip.value().enabled &&
+                     (isTabStripEligible(appContext) || FxNimbus.features.tabStrip.value().allowOnAllDevices),
+-        )
++        ).onDesktop { EtesianWindow.wide }
+ 
+     var isDynamicToolbarEnabled by
+         booleanPreference(
+             appContext.getPreferenceKey(R.string.pref_key_dynamic_toolbar),
+             default = true,
+-        )
++        ).onDesktop { false }
+ 
+     var useNewDynamicToolbarBehaviour by
+         booleanPreference(

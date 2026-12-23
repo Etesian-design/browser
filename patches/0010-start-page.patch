@@ -1,0 +1,68 @@
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
+index 9ea2f90b3..bf79b176a 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/HomeFragment.kt
+@@ -168,7 +168,7 @@ import org.mozilla.fenix.home.topsites.controller.DefaultTopSiteController
+ import org.mozilla.fenix.home.topsites.controller.TopSitesSource
+ import org.mozilla.fenix.home.topsites.getTopSitesConfig
+ import org.mozilla.fenix.home.ui.HomeSwipeIntegration
+-import org.mozilla.fenix.home.ui.Homepage
++import org.mozilla.fenix.etesian.EtesianHomepage as Homepage
+ import org.mozilla.fenix.home.ui.WallpaperBackground
+ import org.mozilla.fenix.ipprotection.store.Surface as IPProtectionSurface
+ import org.mozilla.fenix.ipprotection.ui.IPProtectionBottomSheetFragment
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
+index 91f6db262..da9ff9305 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSitesConfigCreator.kt
+@@ -37,7 +37,7 @@ internal fun getTopSitesConfig(
+         TopSitesConfig(
+             targetSitesCount = settings.topSitesMaxLimit,
+             frecencyConfig =
+-                TopSitesFrecencyConfig(frecencyTresholdOption = FrecencyThresholdOption.SKIP_ONE_TIME_PAGES) {
++                TopSitesFrecencyConfig(frecencyTresholdOption = FrecencyThresholdOption.NONE) {
+                     !it.url.toUri().containsQueryParameters(settings.frecencyFilterQuery)
+                 },
+             providerConfig =
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/HomeSettingsFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/HomeSettingsFragment.kt
+index f086890b6..9e5515f12 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/HomeSettingsFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/HomeSettingsFragment.kt
+@@ -20,6 +20,7 @@ import org.mozilla.fenix.R
+ import org.mozilla.fenix.components.Components
+ import org.mozilla.fenix.components.appstate.AppAction
+ import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
++import org.mozilla.fenix.etesian.hideUnusedHomeRows
+ import org.mozilla.fenix.ext.components
+ import org.mozilla.fenix.ext.navigateWithBreadcrumb
+ import org.mozilla.fenix.ext.showToolbar
+@@ -155,6 +156,7 @@ class HomeSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
+         setupOpeningScreenPreferences()
+         setupWeatherPreference()
+         setupWrexhamWidgetPreference()
++        hideUnusedHomeRows()
+     }
+ 
+     private fun createMetricPreferenceChangeListener(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
+index 61ff87954..ea95d2d5c 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt
+@@ -185,7 +185,7 @@ class Settings(
+     var showBookmarksHomeFeature by
+         booleanPreference(
+             appContext.getPreferenceKey(R.string.pref_key_customization_bookmarks),
+-            default = { false },
++            default = { true },
+         )
+ 
+     /** Indicates if the recent tabs functionality should be visible. */
+@@ -317,7 +317,7 @@ class Settings(
+     var showPrivacyReportInTabManager by
+         booleanPreference(
+             appContext.getPreferenceKey(R.string.pref_key_privacy_report_tab_manager),
+-            default = true,
++            default = false,
+         )
+ 
+     private val homescreenSections: Map<HomeScreenSection, Boolean>

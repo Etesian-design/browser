@@ -27,6 +27,9 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 - Page summaries (shaking the phone) are off: they need Mozilla's own service.
 - It asks which search engine to use at the first start, with none chosen beforehand.
 - Searches carry no partner codes, for any search engine of Mozilla's list.
+- On a phone, Back, Refresh, Bookmarks and the menu are in a toolbar at the bottom, under the address field.
+- The start page is a list of your own sites in large type, with your bookmarks. No site is put there beforehand.
+- In a desktop window and on a large screen, the address field and the tools are at the top and stay there.
 <!-- /changes -->
 
 What works less well than in Firefox:
@@ -78,7 +81,9 @@ tools/build.sh        # the APKs, in work/apk
   Say what it does in `changes.txt` and run `tools/check-docs.py --write`.
 - Names, icon and pictures: `brand/`. `tools/brand.py` writes the texts and pictures that replace Mozilla's.
 - The look: the colours are in `brand/colors.txt`, one line for each role with light, dark and private browsing; the few
-  others are in `brand/res`. What Compose keeps in code is in `brand/kotlin`. The patches only connect them.
+  others are in `brand/res`. The toolbar is drawn in `brand/kotlin/compose-browser-toolbar`, the start page is
+  `brand/kotlin/app/EtesianHomepage.kt`, and the layout for desktop windows is decided in `EtesianWindow.kt` beside it.
+  The patches only connect them.
 - Code of our own: `brand/kotlin`, with a folder for each of Mozilla's modules that gets some. The page that asks for the
   search engine is `app/SearchChoice.kt`; what stays in a search address is listed in `feature-search/NoPartnerCodes.kt`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat` and `fix` make a release. `npm install`

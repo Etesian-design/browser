@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="etesian_top_sites">Top sites</string>
+    <string name="etesian_private_browsing">Private browsing</string>
+    <string name="etesian_no_sites_yet">No sites yet</string>
+
+    <!-- The address row: a field of 48dp with 7dp above and below. The N9's toolbar: 64dp. -->
+    <dimen name="composable_browser_toolbar_height">62dp</dimen>
+    <dimen name="composable_browser_toolbar_height_small">62dp</dimen>
+    <dimen name="browser_navbar_height">64dp</dimen>
+    <dimen name="browser_navbar_height_small">64dp</dimen>
+</resources>

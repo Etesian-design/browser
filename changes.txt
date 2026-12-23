@@ -10,6 +10,9 @@ brand | It has its own name, icon and app id, and Mozilla's names, logos and dra
 0006-no-page-summaries.patch | Page summaries (shaking the phone) are off: they need Mozilla's own service.
 0007-ask-for-the-search-engine.patch | It asks which search engine to use at the first start, with none chosen beforehand.
 0008-no-partner-codes.patch | Searches carry no partner codes, for any search engine of Mozilla's list.
+0009-n9-toolbar.patch | On a phone, Back, Refresh, Bookmarks and the menu are in a toolbar at the bottom, under the address field.
+0010-start-page.patch | The start page is a list of your own sites in large type, with your bookmarks. No site is put there beforehand.
+0011-desktop-windows.patch | In a desktop window and on a large screen, the address field and the tools are at the top and stay there.
 missing | Websites can't send notifications while the app is closed: that needs Mozilla's key for Google's message service.
 missing | Passkeys may not work: Google and password apps only accept browsers on their own lists.
 missing | Mozilla can't switch off a faulty part from afar, as it can in Firefox; a correction comes with the next version.

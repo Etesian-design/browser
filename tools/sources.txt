@@ -1,0 +1,15 @@
+# The folders of the Firefox source that the app is built from; files directly in the top folder always come along.
+# The app itself, its components and its Gradle plugins:
+mobile/android
+gradle
+# Site fixes that the app carries as a built-in extension:
+browser/extensions/webcompat
+# The list of public suffixes (co.uk and so on):
+netwerk/dns
+# The names of the fields of a crash report:
+toolkit/crashreporter/annotations
+# Python that Mozilla's code generators need, all from the source itself:
+build/moz.configure
+python/mozbuild
+testing/mozbase/mozfile
+third_party/python

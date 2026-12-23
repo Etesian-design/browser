@@ -1,0 +1,10 @@
+# The one Firefox release Etesian Browser is built from. tools/fetch.sh fetches its source and applies patches/ to it;
+# tools/upstream.sh moves these lines to a newer release. Nothing of upstream is stored in this repository.
+# "engine" is Mozilla's own ready build of GeckoView for the same commit, from maven.mozilla.org.
+url      https://github.com/mozilla-firefox/firefox
+version  162.0.2
+tag      FIREFOX-ANDROID_162_0_2_RELEASE
+commit   240969af5975604545e2a230c17bcb3868808f45
+engine   162.0.20261218144139
+# How many versions of our own were made from this release; upstream.sh sets it back to 1.
+revision 1

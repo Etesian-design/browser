@@ -1,76 +1,24 @@
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
-index 1a9f9ca08..4f44ecb47 100644
+index 1a9f9ca08..a59c33ab6 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/about/AboutFragment.kt
-@@ -192,13 +192,11 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
+@@ -77,8 +77,8 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
+ 
+         setupDebugMenu(binding.wordmark, view.context.components.settings, lifecycle)
+ 
+-        populateAboutHeader()
+-        aboutPageAdapter?.submitList(populateAboutList())
++        etesianHeader(binding)
++        aboutPageAdapter?.submitList(etesianRows())
      }
  
-     private fun populateAboutList(): List<AboutPageItem> {
--        val context = requireContext()
--
-         return listOf(
-             AboutPageItem(
-                 AboutItem.ExternalLink(
-                     WHATS_NEW,
--                    SupportUtils.WHATS_NEW_URL,
-+                    getString(R.string.etesian_about_whats_new_url),
-                 ),
-                 // Note: Fenix only has release notes for 'Release' versions, NOT 'Beta' & 'Nightly'.
-                 getString(R.string.about_whats_new, getString(R.string.firefox)),
-@@ -206,7 +204,7 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
-             AboutPageItem(
-                 AboutItem.ExternalLink(
-                     SUPPORT,
--                    SupportUtils.getSumoURLForTopic(context, SupportUtils.SumoTopic.HELP),
-+                    getString(R.string.etesian_about_support_url),
-                 ),
-                 getString(R.string.about_support),
-             ),
-@@ -217,14 +215,14 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
-             AboutPageItem(
-                 AboutItem.ExternalLink(
-                     PRIVACY_NOTICE,
--                    SupportUtils.getMozillaPageUrl(SupportUtils.MozillaPage.PRIVACY_NOTICE),
-+                    getString(R.string.etesian_about_privacy_url),
-                 ),
-                 getString(R.string.about_privacy_notice),
-             ),
-             AboutPageItem(
-                 AboutItem.ExternalLink(
-                     RIGHTS,
--                    SupportUtils.getSumoURLForTopic(context, SupportUtils.SumoTopic.YOUR_RIGHTS),
-+                    getString(R.string.etesian_about_rights_url),
-                 ),
-                 getString(R.string.about_know_your_rights),
-             ),
-diff --git a/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml b/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
-index 5074dedad..6cf207404 100644
---- a/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
-+++ b/mobile/android/fenix/app/src/main/res/layout/fragment_about.xml
-@@ -102,12 +102,25 @@
-             android:layout_height="wrap_content"
-             android:nestedScrollingEnabled="false"
-             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
--            app:layout_constraintBottom_toBottomOf="parent"
-+            app:layout_constraintBottom_toTopOf="@+id/etesian_changes"
-             app:layout_constraintEnd_toEndOf="parent"
-             app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toBottomOf="@+id/divider"
-             tools:listitem="@layout/about_list_item" />
- 
-+        <TextView
-+            android:id="@+id/etesian_changes"
-+            style="@style/AboutHeaderContentText"
-+            android:layout_width="0dp"
-+            android:layout_height="wrap_content"
-+            android:autoLink="web"
-+            android:padding="16dp"
-+            android:text="@string/etesian_about_changes"
-+            app:layout_constraintBottom_toBottomOf="parent"
-+            app:layout_constraintEnd_toEndOf="parent"
-+            app:layout_constraintStart_toStartOf="parent"
-+            app:layout_constraintTop_toBottomOf="@+id/about_list" />
-+
-     </androidx.constraintlayout.widget.ConstraintLayout>
- 
- </androidx.core.widget.NestedScrollView>
+     override fun onResume() {
+@@ -269,7 +269,7 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
+                 openLinkInNormalTab(item.url)
+             }
+             is AboutItem.Libraries -> {
+-                openLibrariesPage()
++                etesianLicences({ openLinkInNormalTab(ABOUT_LICENSE_URL) }, ::openLibrariesPage)
+             }
+             is AboutItem.Crashes -> {
+                 val navController = findNavController()

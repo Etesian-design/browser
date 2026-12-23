@@ -21,7 +21,7 @@ gradle.beforeProject { project ->
     }
     if (project.path != ':app') return
     project.pluginManager.withPlugin('com.android.application') {
-        // The licences of all libraries, for "Libraries that we use". Upstream adds them to Mozilla's own builds only.
+        // The licences of all libraries, for the About page's "Licences". Upstream adds them to Mozilla's own builds only.
         project.pluginManager.apply('com.google.android.gms.oss-licenses-plugin')
         project.extensions.getByName('androidComponents').finalizeDsl { android ->
             def id = props.getProperty('id')

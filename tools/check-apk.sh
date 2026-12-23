@@ -30,7 +30,7 @@ for apk in "$@"; do
     # Texts, in all languages, that still say Firefox although brand/texts.txt doesn't keep them.
     keep=$(grep -vE '^(#|$)' "$HERE/brand/texts.txt" | sed 's/\*/.*/' | paste -sd'|')
     left=$("$bt/aapt2" dump resources "$apk" |
-        awk '/^ *resource /{n=$3} /Firefox/{sub("string/","",n); print n}' | sort -u | grep -vxE "$keep|etesian_about_.*|about_content" || true)
+        awk '/^ *resource /{n=$3} /Firefox/{sub("(string|array)/","",n); print n}' | sort -u | grep -vxE "$keep|etesian_about_.*|about_content" || true)
     [ -z "$left" ] || wrong "texts that say Firefox: $(tr '\n' ' ' <<< "$left")"
 done
 [ "$bad" = 0 ] && echo "$name: nothing wrong found"

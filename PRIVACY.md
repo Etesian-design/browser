@@ -13,7 +13,7 @@ This page says which ones.
 
 History, bookmarks, passwords, open tabs, cookies and settings are kept in the app, on your phone. Removing the app
 removes them. Pages opened in a private tab leave no history or cookies behind once all private tabs are closed.
-If the app crashes, it keeps a report on the phone (Settings, About, Crashes). It is not sent.
+If the app crashes, it keeps a report in its own storage on the phone. It is not sent.
 
 ## The pages you open
 

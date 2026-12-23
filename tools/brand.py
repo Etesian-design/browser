@@ -118,31 +118,25 @@ def android_text(text):
 
 
 def about_page(out, props, lock):
-    """The words of the About page: what the app is, what it is based on, and changes.txt."""
-    version, name, source = lock["version"], props["name"], props["source"]
+    """The words of the About page. What we change is in the README, where the page has a link to."""
+    source = props["source"]
     # tools/next-release.sh gives the number of a release, e.g. 162.0.2-2; other builds have Mozilla's only.
-    ours = os.environ.get("BROWSER_VERSION") or version
-    based = (f"{name} {ours}, based on Firefox for Android {version} and Mozilla's GeckoView engine."
-             f"\n\n{name} is not officially associated with Mozilla or its products. "
-             "Mozilla doesn't make, support or endorse it.")
-    changed, missing = [], []
-    for line in (HERE / "changes.txt").read_text().splitlines():
-        if line.strip() and not line.startswith("#"):
-            kind, text = (p.strip() for p in line.split("|", 1))
-            (missing if kind == "missing" else changed).append("• " + text)
-    changes = "\n\n".join(["What we change", *changed, "What works less well than in Firefox", *missing, "Source code",
-                           f"Our changes, and how to build the app: {source}",
-                           f"Mozilla's source code of Firefox {version}: {lock['url']}/tree/{lock['tag']}"])
     strings = {
-        "etesian_about_changes": changes,
-        "etesian_about_whats_new_url": f"{source}/releases",
-        "etesian_about_support_url": f"{source}/issues",
+        "etesian_about_version": os.environ.get("BROWSER_VERSION") or lock["version"],
+        "etesian_about_changes": "What we change",
+        "etesian_about_changes_url": f"{source}#what-we-change",
+        "etesian_about_source": "Source code",
+        "etesian_about_source_url": f"{source}#source-code",
         "etesian_about_privacy_url": f"{source}/blob/main/PRIVACY.md",
-        "etesian_about_rights_url": f"{source}/blob/main/LICENSE",
+        "etesian_about_licences": "Licences",
     }
+    licences = ["Firefox and the GeckoView engine", "The other libraries in the app"]
     body = "".join(f'    <string name="{k}" translatable="false">{android_text(v)}</string>\n' for k, v in strings.items())
+    body += '    <string-array name="etesian_about_licences" translatable="false">\n'
+    body += "".join(f"        <item>{android_text(v)}</item>\n" for v in licences) + "    </string-array>\n"
     write(out / "res/values/etesian_about.xml", HEAD + f"<resources>\n{body}</resources>\n")
-    return android_text(based)
+    return android_text(f"Based on Firefox {lock['version']} and Mozilla's GeckoView engine. "
+                        "Not made or endorsed by Mozilla.")
 
 
 def shortcuts(src, out, props):

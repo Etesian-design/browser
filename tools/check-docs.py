@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """Fails when what we tell people is no longer what we do: tools/check-docs.py [--write]
 
-Every patch needs a line in changes.txt (which the About page shows), every line there needs its patch, and the lists in
-README.md and the versions in NOTICE must be the ones made from changes.txt and upstream.lock. --write puts them in.
+Every patch needs a line in changes.txt, every line there needs its patch, and the lists in README.md (where the About
+page has a link to) and the versions in NOTICE must be the ones made from changes.txt and upstream.lock. --write puts
+them in.
 """
 import re
 import sys

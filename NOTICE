@@ -7,8 +7,7 @@ Firefox for Android 162.0.2: https://github.com/mozilla-firefox/firefox/tree/FIR
 GeckoView 162.0.20261218144139: https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-omni/162.0.20261218144139/
 <!-- /version -->
 Both (c) Mozilla and its contributors, Mozilla Public License 2.0. Firefox includes the work of many others under their
-own licences: the app shows them all under Settings, About, Licensing information and Libraries that we use. The
-notices in Mozilla's files are left as they are.
+own licences: the app shows them all under Settings, About, Licences. The notices in Mozilla's files are left as they are.
 
 The icon (brand/res) is the icon of Jelly, the browser of LineageOS: (c) The LineageOS Project, Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0), from https://github.com/LineageOS/android_packages_apps_Jelly. The logo

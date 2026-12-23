@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: MPL-2.0
+# Follows Firefox for Android. Every two hours, and when started by hand, tools/upstream.sh asks Mozilla for the current
+# release. That is a few seconds of work when there is nothing new, and a security release gets out the same day, without
+# a person (Mozilla's come out around 14:00 UTC, and the build takes under an hour, twice):
+# - nothing new, or its engine is not published yet: nothing happens;
+# - every patch applies and the release build passes its checks: the new release is written into upstream.lock and pushed
+#   as fix(upstream), and release.yml is started, the one signed way to a release;
+# - a patch no longer applies, the build fails, or the engine doesn't come: nothing is released, and one issue says why.
+# Each job has only the permissions it needs, and the one that builds upstream's code can write nothing.
+name: Upstream
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: browser-upstream
+  cancel-in-progress: false
+
+jobs:
+  look:
+    if: github.repository == 'Etesian-design/browser' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      state: ${{ steps.up.outputs.state }}
+      built: ${{ steps.build.outcome == 'success' }}
+      version: ${{ steps.up.outputs.version }}
+      reason: ${{ steps.up.outputs.reason || (steps.build.outcome == 'failure' && format('the build or its checks fail with Firefox {0}', steps.up.outputs.version)) || '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - name: Look for a newer Firefox
+        id: up
+        run: tools/upstream.sh
+      # A release that was already told about is tried again once a day, and whenever this is started by hand.
+      - name: Is there an issue about it
+        if: steps.up.outputs.state == 'moved' && github.event_name == 'schedule'
+        id: told
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ "$(date -u +%H)" -lt 2 ] || tools/upstream-issue.sh told "Firefox ${{ steps.up.outputs.version }}" >> "$GITHUB_OUTPUT"
+      - name: Build it
+        if: steps.up.outputs.state == 'moved' && steps.told.outputs.told != 'true'
+        id: build
+        continue-on-error: true   # told by the job "tell"
+        uses: ./.github/actions/build
+        with:
+          check: 'true'
+      # What was built is what is committed.
+      - name: Keep the new upstream.lock
+        if: steps.build.outcome == 'success'
+        run: python3 tools/check-docs.py --write
+      - uses: actions/upload-artifact@v4
+        if: steps.build.outcome == 'success'
+        with:
+          name: moved
+          path: |
+            upstream.lock
+            README.md
+            NOTICE
+          retention-days: 7
+
+  take:
+    needs: look
+    if: needs.look.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the commit
+      actions: write    # starting release.yml
+    steps:
+      # The commit that was tested: if main has moved on since, the push is refused and the next look starts from there.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: moved
+      - name: Commit the new release
+        env:
+          VERSION: ${{ needs.look.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix(upstream): firefox $VERSION" -- upstream.lock README.md NOTICE
+          git push origin HEAD:refs/heads/main
+      # A push made with this token starts no other workflow; a workflow_dispatch made with it does.
+      - name: Start the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run release.yml --ref main
+
+  tell:
+    needs: [look, take]
+    # Not when the look itself could not be made (no network): that says nothing about upstream.
+    if: >-
+      !cancelled() && (needs.look.outputs.reason != '' ||
+      needs.look.outputs.state == 'current' || needs.take.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - name: Open, change or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REASON: ${{ needs.look.outputs.reason }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$REASON" ]; then tools/upstream-issue.sh open "$REASON" "$RUN"; else tools/upstream-issue.sh close; fi

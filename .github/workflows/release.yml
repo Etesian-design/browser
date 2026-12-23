@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MPL-2.0
+# Releases of the APKs, built from Mozilla's source at the release in upstream.lock with our patches applied.
+# tools/next-release.sh says whether there is something to release and its number: Mozilla's version for the first one
+# made from it (v162.0.2), then v162.0.2-2 and so on for changes of our own (a feat, fix, perf or revert commit; docs,
+# ci, chore... release nothing). Built on GitHub's runners and signed with the Etesian app key, which signs every Etesian
+# app (secrets ETESIAN_APP_KEYSTORE, the .p12 in base64, and ETESIAN_APP_KEYSTORE_PASS). Only a finished, signed build
+# makes the tag and the release, with an APK for each processor and its SHA-256.
+# upstream.yml starts it too (workflow_dispatch), after it has moved the app to a newer Firefox.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'Etesian-design/browser'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      # The newest main, not the commit that started this: when two pushes wait for each other, the second run then
+      # finds that the first one has released both.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Next version
+        id: next
+        run: tools/next-release.sh
+      # The build makes the app's internal number (versionCode) from the hour it runs in. A phone takes no update with
+      # the number it has, so the next build must not start in the hour in which the last release came out.
+      - name: Wait for a new hour
+        if: steps.next.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh release list --exclude-drafts --limit 1 --json publishedAt --jq '.[0].publishedAt // empty')
+          if [ -n "$last" ] && [ $(($(date -d "$last" +%s) / 3600)) = $(($(date +%s) / 3600)) ]; then
+            sleep $((3600 - $(date +%s) % 3600 + 5))
+          fi
+      - uses: ./.github/actions/build
+        if: steps.next.outputs.version != ''
+        with:
+          version: ${{ steps.next.outputs.version }}
+          unsigned: 'true'
+      - name: Sign
+        if: steps.next.outputs.version != ''
+        env:
+          KS: ${{ secrets.ETESIAN_APP_KEYSTORE }}
+          KS_PASS: ${{ secrets.ETESIAN_APP_KEYSTORE_PASS }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/app.p12"' EXIT
+          printf %s "$KS" | base64 -d > "$RUNNER_TEMP/app.p12"
+          tools/sign.sh "${{ steps.next.outputs.version }}" "$RUNNER_TEMP/app.p12"
+          tools/check-apk.sh release/*.apk
+      # The release starts as a draft, which nobody sees, and is published with all files in it. Tried up to 3 times:
+      # github answers 503 at times.
+      - name: Release
+        if: steps.next.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.next.outputs.version }}
+          TAG: ${{ steps.next.outputs.tag }}
+        run: |
+          tools/release-notes.sh "$VERSION" > "$RUNNER_TEMP/notes.md"
+          for try in 1 2 3; do
+            gh release view "$TAG" >/dev/null 2>&1 ||
+              gh release create "$TAG" --draft --target "$(git rev-parse HEAD)" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md" || true
+            gh release upload "$TAG" release/* --clobber && gh release edit "$TAG" --draft=false --latest && exit 0
+            echo "release failed (try $try of 3)" >&2
+            [ "$try" = 3 ] || sleep $((try * 60))
+          done
+          exit 1

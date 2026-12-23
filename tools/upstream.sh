@@ -29,12 +29,21 @@ major=${version%%.*} engine=""
 for v in $(get "$MAVEN/maven-metadata.xml" | grep -oE "<version>$major\.[0-9.]+" | cut -d">" -f2 | sort -rV); do
     if get "$MAVEN/$v/geckoview-omni-$v.pom" | grep -q "<tag>$hg</tag>"; then engine=$v; break; fi
 done
-[ -n "$engine" ] || { say state=waiting; echo "no engine built from $tag (${hg:0:12}) on maven.mozilla.org yet"; exit 0; }
+if [ -z "$engine" ]; then
+    # It has always been there on the day of the release, and the source is a few days older than that (162.0.2: three).
+    # When it is still missing after a week, somebody must know.
+    old=$(mktemp -d); trap 'find "$old" -xdev -depth -delete' EXIT
+    git -c advice.detachedHead=false clone -q --bare --depth=1 --filter=tree:0 --branch "$tag" "$url" "$old/git"
+    if [ $(($(date +%s) - $(git -C "$old/git" log -1 --format=%ct))) -gt $((7 * 86400)) ]; then
+        say state=stopped; say "reason=there is no ready engine for Firefox $version on maven.mozilla.org, although its source is more than a week old"; exit 0
+    fi
+    say state=waiting; echo "no engine built from $tag (${hg:0:12}) on maven.mozilla.org yet"; exit 0
+fi
 if [ -n "$PRINT" ]; then printf 'version %s\ntag %s\ncommit %s\nengine %s\n' "$version" "$tag" "$commit" "$engine"; exit 0; fi
 
 new=$(mktemp); trap 'rm -f "$new"' EXIT
 sed -e "s/^\(version  *\).*/\1$version/" -e "s/^\(tag  *\).*/\1$tag/" -e "s/^\(commit  *\).*/\1$commit/" \
-    -e "s/^\(engine  *\).*/\1$engine/" -e "s/^\(revision  *\).*/\11/" "$LOCK" > "$new"
+    -e "s/^\(engine  *\).*/\1$engine/" "$LOCK" > "$new"
 if ! log=$(LOCK=$new "$HERE/tools/fetch.sh" --check 2>&1); then
     echo "$log" >&2
     failed=$(sed -n 's/^DOES NOT APPLY: \([^ ]*\) .*/\1/p' <<< "$log")

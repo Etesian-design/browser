@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MPL-2.0
+# The one way the three workflows make the APKs: tools, source, patches, build. About 20 minutes on GitHub's own runner,
+# 9 GB of its disk and 10 GB of its memory.
+name: Build
+description: Fetches Firefox's source, applies the patches and builds the release APKs into work/apk
+inputs:
+  version:
+    description: Our version, for the About page (empty is Mozilla's)
+    default: ''
+  unsigned:
+    description: "'true': not signed at all, for tools/sign.sh"
+    default: 'false'
+  check:
+    description: "'true': tools/check-apk.sh on the result"
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 25
+    - name: Android's platform and build tools, as upstream asks for
+      shell: bash
+      run: |
+        sdk=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+        yes 2>/dev/null | "$sdk" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+    - name: Fetch Firefox and apply the patches
+      shell: bash
+      run: tools/fetch.sh
+    # Tried up to 3 times: a download refused by a package server is no fault of the code's.
+    - name: Build
+      shell: bash
+      env:
+        BROWSER_VERSION: ${{ inputs.version }}
+        UNSIGNED: ${{ inputs.unsigned }}
+      run: |
+        for try in 1 2 3; do
+          tools/build.sh $([ "$UNSIGNED" = true ] && echo -PdisableDebugSigning) && exit 0
+          echo "build failed (try $try of 3)" >&2
+          [ "$try" = 3 ] || sleep $((try * 30))
+        done
+        exit 1
+    - name: Check the APKs
+      if: inputs.check == 'true'
+      shell: bash
+      run: tools/check-apk.sh work/apk/*.apk

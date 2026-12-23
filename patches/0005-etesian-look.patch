@@ -1,0 +1,240 @@
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt
+index 255218edf..66c79ade0 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt
+@@ -37,7 +37,7 @@ fun Switch(
+     onCheckedChange: ((Boolean) -> Unit)?,
+     modifier: Modifier = Modifier,
+     enabled: Boolean = true,
+-    colors: SwitchColors = SwitchDefaults.colors(checkedTrackColor = MaterialTheme.colorScheme.tertiary),
++    colors: SwitchColors = etesianSwitchColors(),
+ ) {
+     M3Switch(
+         checked = checked,
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
+index caabf2e7a..3864de769 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
+@@ -104,6 +104,7 @@ fun FilledButton(
+         onClick = onClick,
+         modifier = modifier,
+         enabled = enabled,
++        shape = MaterialTheme.shapes.medium,
+         contentPadding = AcornTheme.buttonContentPadding(),
+         colors =
+             ButtonDefaults.buttonColors(
+@@ -138,6 +139,7 @@ fun FilledButton(
+         onClick = onClick,
+         modifier = modifier,
+         enabled = enabled,
++        shape = MaterialTheme.shapes.medium,
+         contentPadding = AcornTheme.buttonContentPadding(),
+         colors =
+             ButtonDefaults.buttonColors(
+@@ -183,6 +185,7 @@ fun OutlinedButton(
+                 contentColor = contentColor,
+                 containerColor = containerColor,
+             ),
++        shape = MaterialTheme.shapes.medium,
+         contentPadding = AcornTheme.buttonContentPadding(),
+         border = enabled.getBorderColor(outlineColor),
+     ) {
+@@ -222,6 +225,7 @@ fun DestructiveButton(
+                 contentColor = contentColor,
+                 containerColor = containerColor,
+             ),
++        shape = MaterialTheme.shapes.medium,
+         contentPadding = AcornTheme.buttonContentPadding(),
+         border = enabled.getBorderColor(contentColor),
+     ) {
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt
+index 87dc7f061..90df61c5d 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt
+@@ -202,7 +202,7 @@ val darkColorPalette =
+         selectedText = NovaColors.Gray45A80,
+         iconPrivate = NovaColors.Violet50,
+         sheetOutline = NovaColors.Gray75,
+-    )
++    ).etesianDark()
+ 
+ val lightColorPalette =
+     AcornColors(
+@@ -224,7 +224,7 @@ val lightColorPalette =
+         selectedText = NovaColors.Gray35,
+         iconPrivate = NovaColors.Violet50,
+         sheetOutline = NovaColors.Gray5,
+-    )
++    ).etesianLight()
+ 
+ val privateColorPalette =
+     darkColorPalette.copy(
+@@ -232,7 +232,7 @@ val privateColorPalette =
+         surfaceContainerSelected = NovaColors.VioletDesaturated60,
+         selectedText = NovaColors.Gray45A81,
+         sheetOutline = NovaColors.VioletDesaturated90,
+-    )
++    ).etesianPrivate()
+ 
+ val oledColorPalette =
+     darkColorPalette.copy(
+@@ -288,7 +288,7 @@ fun acornDarkColorScheme(): ColorScheme =
+         surfaceContainerHighest = NovaColors.Gray65,
+         surfaceContainerLow = NovaColors.Gray80,
+         surfaceContainerLowest = NovaColors.Gray85,
+-    )
++    ).etesianDark()
+ 
+ /** Returns a light Material color scheme mapped from Acorn. */
+ fun acornLightColorScheme(): ColorScheme =
+@@ -329,7 +329,7 @@ fun acornLightColorScheme(): ColorScheme =
+         surfaceContainerHighest = NovaColors.Gray15,
+         surfaceContainerLow = NovaColors.Gray0,
+         surfaceContainerLowest = NovaColors.White,
+-    )
++    ).etesianLight()
+ 
+ /** Returns a private Material color scheme mapped from Acorn. */
+ fun acornPrivateColorScheme(): ColorScheme =
+@@ -370,7 +370,7 @@ fun acornPrivateColorScheme(): ColorScheme =
+         surfaceContainerHighest = NovaColors.VioletDesaturated80,
+         surfaceContainerLow = Color(0xFF11042B),
+         surfaceContainerLowest = Color(0xFF0D0321),
+-    )
++    ).etesianPrivate()
+ 
+ /** Returns an OLED dark Material color scheme mapped from Acorn. */
+ fun acornOledColorScheme(): ColorScheme =
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornCorners.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornCorners.kt
+index 3675d14a3..bc4e182da 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornCorners.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornCorners.kt
+@@ -25,8 +25,8 @@ object AcornCorners {
+     val none: Dp = 0.dp
+     val extraSmall: Dp = 4.dp
+     val small: Dp = 8.dp
+-    val medium: Dp = 12.dp
+-    val large: Dp = 16.dp
+-    val extraLarge: Dp = 28.dp
++    val medium: Dp = 10.dp
++    val large: Dp = 10.dp
++    val extraLarge: Dp = 10.dp
+     val full: Dp = 1000.dp
+ }
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornGradientScheme.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornGradientScheme.kt
+index 1b652a321..39dc7bd61 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornGradientScheme.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornGradientScheme.kt
+@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.dp
+ import mozilla.components.compose.base.utils.ColorStop
+ import mozilla.components.compose.base.utils.LinearGradientBrush
+-import mozilla.components.ui.colors.NovaColors
++import mozilla.components.compose.base.EtesianGradientColors as NovaColors
+ 
+ private const val CFR_GRADIENT_ANGLE = 135f
+ private const val ACCENT_GRADIENT_ANGLE = 96f
+diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
+index dc1dd162f..99e7e31e7 100644
+--- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
++++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
+@@ -97,7 +97,7 @@ fun BrowserEditToolbar(
+                     Modifier.fillMaxWidth()
+                         .padding(all = 8.dp)
+                         .height(48.dp)
+-                        .clip(shape = CircleShape)
++                        .clip(shape = MaterialTheme.shapes.medium)
+                         .background(color = MaterialTheme.colorScheme.surfaceContainerHighest),
+                 verticalAlignment = Alignment.CenterVertically,
+             ) {
+diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
+index ed2126284..dbfc76b07 100644
+--- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
++++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
+@@ -115,7 +115,7 @@ internal fun FullDisplayToolbar(
+                             .height(48.dp)
+                             .background(
+                                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
+-                                shape = CircleShape,
++                                shape = MaterialTheme.shapes.medium,
+                             )
+                             .padding(
+                                 start =
+diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
+index a55c5fd4c..0637966c5 100644
+--- a/mobile/android/fenix/app/nimbus.fml.yaml
++++ b/mobile/android/fenix/app/nimbus.fml.yaml
+@@ -401,7 +401,7 @@ features:
+         description: >
+           Whether to default the toolbar position to bottom.
+         type: Boolean
+-        default: false
++        default: true
+ 
+   default-expanded-toolbar:
+     description: Default expanded (bottom navigation) toolbar state for new users.
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
+index 4b87f024a..c12e6e296 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
+@@ -165,7 +165,7 @@ constructor(
+ 
+             ToolbarAction.Menu ->
+                 ActionButtonRes(
+-                    drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
++                    drawableResId = iconsR.drawable.mozac_ic_app_menu_24,
+                     contentDescription = R.string.content_description_menu,
+                     highlighted =
+                         BrowserMenuConfiguration.hasNotificationToShow(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+index a27e4cbf0..d53bbf599 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+@@ -1348,7 +1348,7 @@ class BrowserToolbarMiddleware(
+ 
+             ToolbarAction.Menu ->
+                 ActionButtonRes(
+-                    drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
++                    drawableResId = iconsR.drawable.mozac_ic_app_menu_24,
+                     contentDescription = R.string.content_description_menu,
+                     highlighted =
+                         BrowserMenuConfiguration.hasNotificationToShow(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
+index 2338573bd..931c3ad86 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/CustomTabBrowserToolbarMiddleware.kt
+@@ -527,7 +527,7 @@ class CustomTabBrowserToolbarMiddleware(
+     private fun buildEndBrowserActions() = buildList {
+         add(
+             ActionButtonRes(
+-                drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
++                drawableResId = iconsR.drawable.mozac_ic_app_menu_24,
+                 contentDescription = R.string.content_description_menu,
+                 onClick = MenuClicked,
+             )
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
+index f562642a5..a474d21be 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
+@@ -130,7 +130,7 @@ private fun initialActions(): List<Action> {
+             onClick = object : BrowserToolbarEvent {},
+         ),
+         ActionButtonRes(
+-            drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
++            drawableResId = iconsR.drawable.mozac_ic_app_menu_24,
+             contentDescription = android.R.string.untitled,
+             onClick =
+                 BrowserToolbarMenu {
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+index ffb0b6965..a9275fd96 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+@@ -734,7 +734,7 @@ class BrowserToolbarMiddleware(
+             HomeToolbarAction.Menu -> {
+                 val highlighted = appStore.state.supportedMenuNotifications.shouldHighlightHomeMenuButton()
+                 ActionButtonRes(
+-                    drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
++                    drawableResId = iconsR.drawable.mozac_ic_app_menu_24,
+                     contentDescription = R.string.content_description_menu,
+                     highlighted = highlighted,
+                     onClick = MenuClicked(source),

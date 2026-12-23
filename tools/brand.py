@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Makes the app's own names and pictures from brand/ and the fetched source: tools/brand.py <src> <out>
+"""Makes the app's own names, pictures and colours from brand/ and the fetched source: tools/brand.py <src> <out>
 
 Writes <out>/res and <out>/AndroidManifest.xml, which brand/brand.gradle puts in the place of upstream's release branding
 (mobile/android/fenix/app/src/release). Android lets these win over the resources of the same name in the app and its
 libraries, so no file of upstream is changed, and texts and pictures that upstream adds later are covered too.
+<out>/kotlin is our own code, a folder for each of upstream's modules that brand.gradle adds it to.
 """
 import fnmatch
+import os
 import re
 import shutil
 import sys
@@ -72,16 +74,31 @@ def pictures(src, out):
     return count
 
 
+ACCOUNT = "preferences_account_default_name_2"
+SIGN_IN = ("preferences_sign_in_description", "browser_menu_sign_in_caption_3")
+
+
 def texts(src, out, props, about):
     keep = [line[0] for line in read_list(BRAND / "texts.txt")]
-    found = {}
+    found, account = {}, {}
     for folder in resource_folders(src):
         for file in folder.glob("values*/*.xml"):
             for before, name, after, text in STRING.findall(file.read_text(encoding="utf-8")):
+                if name in (ACCOUNT, *SIGN_IN):
+                    account.setdefault(file.parent.name, {})[name] = text
                 if "Firefox" not in text or any(fnmatch.fnmatchcase(name, k) for k in keep):
                     continue
                 attributes = re.sub(r'\s*tools:\w+="[^"]*"', "", f" {before}{after}").rstrip()
                 found.setdefault(file.parent.name, {})[name] = (attributes, text.replace("Firefox", props["name"]))
+    # The rows to sign in say whose service that is, in Mozilla's own words for each language.
+    for language, words in account.items():
+        whose = words.get(ACCOUNT) or account["values"][ACCOUNT]
+        for row in SIGN_IN:
+            if row in words:
+                found.setdefault(language, {})[row] = ("", f"{whose}. {words[row]}")
+    for row in SIGN_IN:
+        if row not in account["values"]:
+            print(f"tools/brand.py: nothing in upstream is called {row} any more", file=sys.stderr)
     # What is said about the app itself is ours in every language, until it is translated.
     for language in {f.parent.name for f in (src / "mobile/android/fenix/app/src/main/res").glob("values*/strings.xml")}:
         found.setdefault(language, {})["about_content"] = ("", about)
@@ -102,9 +119,10 @@ def android_text(text):
 
 def about_page(out, props, lock):
     """The words of the About page: what the app is, what it is based on, and changes.txt."""
-    version, tag = lock["version"], lock["tag"]
-    name = props["name"]
-    based = (f"{name} {version}-{lock['revision']}, based on Firefox for Android {version} and Mozilla's GeckoView engine."
+    version, name, source = lock["version"], props["name"], props["source"]
+    # tools/next-release.sh gives the number of a release, e.g. 162.0.2-2; other builds have Mozilla's only.
+    ours = os.environ.get("BROWSER_VERSION") or version
+    based = (f"{name} {ours}, based on Firefox for Android {version} and Mozilla's GeckoView engine."
              f"\n\n{name} is not officially associated with Mozilla or its products. "
              "Mozilla doesn't make, support or endorse it.")
     changed, missing = [], []
@@ -112,14 +130,15 @@ def about_page(out, props, lock):
         if line.strip() and not line.startswith("#"):
             kind, text = (p.strip() for p in line.split("|", 1))
             (missing if kind == "missing" else changed).append("• " + text)
-    changes = ("What we change:\n" + "\n".join(changed) +
-               "\n\nWhat works less well than in Firefox:\n" + "\n".join(missing))
+    changes = "\n\n".join(["What we change", *changed, "What works less well than in Firefox", *missing, "Source code",
+                           f"Our changes, and how to build the app: {source}",
+                           f"Mozilla's source code of Firefox {version}: {lock['url']}/tree/{lock['tag']}"])
     strings = {
         "etesian_about_changes": changes,
-        "etesian_about_our_source": f"Source code of {name}",
-        "etesian_about_our_source_url": props["source"],
-        "etesian_about_upstream_source": f"Mozilla's source code of Firefox {version}",
-        "etesian_about_upstream_source_url": f"{lock['url']}/tree/{tag}",
+        "etesian_about_whats_new_url": f"{source}/releases",
+        "etesian_about_support_url": f"{source}/issues",
+        "etesian_about_privacy_url": f"{source}/blob/main/PRIVACY.md",
+        "etesian_about_rights_url": f"{source}/blob/main/LICENSE",
     }
     body = "".join(f'    <string name="{k}" translatable="false">{android_text(v)}</string>\n' for k, v in strings.items())
     write(out / "res/values/etesian_about.xml", HEAD + f"<resources>\n{body}</resources>\n")
@@ -130,6 +149,41 @@ def shortcuts(src, out, props):
     text = (src / "mobile/android/fenix/app/src/main/res/xml/shortcuts.xml").read_text()
     changed = re.sub(r'android:targetPackage="[^"]*"', f'android:targetPackage="{props["id"]}"', text)
     write(out / "res/xml/shortcuts.xml", changed)
+
+
+def colours(src, out):
+    """brand/colors.txt as Android resources and as Kotlin; a role that upstream dropped or renamed stops the build."""
+    lines = read_list(BRAND / "colors.txt")
+    themes = {"values": (1, "fx_mobile_"), "values-night": (2, "fx_mobile_"), "private": (3, "fx_mobile_private_")}
+    known = (src / "mobile/android/fenix/app/src/main/res/values/colors.xml").read_text()
+    for column, prefix in themes.values():
+        for line in lines:
+            if f'name="{prefix}{line[0]}"' not in known:
+                sys.exit(f"brand/colors.txt: upstream has no colour {prefix}{line[0]} any more")
+    table = {t: "".join(f'    <color name="{prefix}{line[0]}">{line[column]}</color>\n' for line in lines)
+             for t, (column, prefix) in themes.items()}
+    write(out / "res/values/etesian_colors.xml",
+          HEAD + f"<resources>\n{table['values']}{table['private']}</resources>\n")
+    write(out / "res/values-night/etesian_colors.xml", HEAD + f"<resources>\n{table['values-night']}</resources>\n")
+
+    renamed = {"primary_inverse": "inversePrimary", "surface_inverse": "inverseSurface",
+               "on_surface_inverse": "inverseOnSurface"}
+    camel = {line[0]: renamed.get(line[0]) or re.sub(r"_(\w)", lambda m: m[1].upper(), line[0]) for line in lines}
+    palette = (src / "mobile/android/android-components/components/compose/base/src/main/java/mozilla/components"
+                     "/compose/base/theme/AcornColors.kt").read_text()
+    # AcornColors has the roles that Material's own ColorScheme lacks.
+    extra = set(re.findall(r"^    (\w+): Color,$", palette.split("class AcornColors(")[1].split(")")[0], re.M))
+    body = ""
+    for column, theme in ((1, "Light"), (2, "Dark"), (3, "Private")):
+        for receiver, mine in (("ColorScheme", False), ("AcornColors", True)):
+            pairs = "".join(f"        {camel[line[0]]} = Color(0xFF{line[column][1:]}),\n"
+                            for line in lines if (camel[line[0]] in extra) == mine)
+            body += f"\ninternal fun {receiver}.etesian{theme}() =\n    copy(\n{pairs}    )\n"
+    write(out / "kotlin/compose-base/EtesianColors.kt",
+          "// Written by tools/brand.py from brand/colors.txt\n"
+          "package mozilla.components.compose.base.theme\n\n"
+          "import androidx.compose.material3.ColorScheme\nimport androidx.compose.ui.graphics.Color\n" + body)
+    return len(lines)
 
 
 def manifest(src, out):
@@ -150,11 +204,13 @@ def main():
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(BRAND / "res", out / "res")
+    shutil.copytree(BRAND / "kotlin", out / "kotlin")
     blank = pictures(src, out)
     count, languages = texts(src, out, props, about_page(out, props, lock))
     shortcuts(src, out, props)
+    roles = colours(src, out)
     manifest(src, out)
-    print(f"names and pictures: {count} texts in {languages} languages, {blank} pictures")
+    print(f"names and looks: {count} texts in {languages} languages, {blank} pictures, {roles} colours")
 
 
 main()

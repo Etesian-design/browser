@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- The colours that have no role in colors.txt, and the corners of dialogs and sheets. -->
+<resources>
+    <color name="etesian_switch_on">#2989DA</color>
+    <color name="etesian_switch_off">#4A4B4A</color>
+    <color name="fx_mobile_splashscreen_background">#E9E9E9</color>
+    <color name="fx_mobile_layer_color_2">@color/fx_mobile_surface_container</color>
+    <color name="fx_mobile_private_layer_color_2">@color/fx_mobile_private_surface_container</color>
+    <color name="fx_mobile_private_layer_color_3">@color/fx_mobile_private_surface_container_highest</color>
+    <color name="homepage_edge_to_edge_gradient_start">@color/fx_mobile_surface</color>
+    <color name="homepage_edge_to_edge_gradient_end">@color/fx_mobile_surface</color>
+    <color name="homepage_tab_edge_to_edge_private_toolbar_outline">@color/fx_mobile_private_outline_variant</color>
+    <color name="accent_normal_theme">@color/fx_mobile_primary</color>
+    <color name="accent_private_theme">@color/fx_mobile_private_primary</color>
+    <color name="prompt_login_edit_text_cursor_color_normal_theme">@color/fx_mobile_primary</color>
+    <color name="prompt_login_edit_text_cursor_color_private_theme">@color/fx_mobile_private_primary</color>
+    <color name="mozac_feat_prompt_cancel_save_dialog_text_color">@color/fx_mobile_primary</color>
+    <color name="mozac_feature_readerview_selected">@color/fx_mobile_primary</color>
+    <color name="search_view_hint_color">@color/fx_mobile_on_surface_variant</color>
+    <color name="pbm_notification_color">@color/fx_mobile_icon_private</color>
+    <color name="protections_dashboard_chip_background">#66FFFFFF</color>
+    <color name="protections_dashboard_chip_text">@color/fx_mobile_on_secondary_container</color>
+    <color name="protections_dashboard_progress_bar">@color/fx_mobile_primary</color>
+    <color name="protections_dashboard_gradient_start">@color/fx_mobile_secondary_container</color>
+    <color name="protections_dashboard_gradient_end">@color/fx_mobile_secondary_container</color>
+    <color name="protections_dashboard_chip_background_private">@color/fx_mobile_private_surface_container_highest</color>
+    <color name="protections_dashboard_chip_text_private">@color/fx_mobile_private_on_surface</color>
+    <color name="protections_dashboard_progress_bar_private">@color/fx_mobile_private_primary</color>
+    <color name="protections_dashboard_gradient_start_private">@color/fx_mobile_private_secondary_container</color>
+    <color name="protections_dashboard_gradient_end_private">@color/fx_mobile_private_secondary_container</color>
+    <color name="search_bar_widget_background">@color/fx_mobile_surface_container_highest</color>
+    <color name="search_bar_widget_button_background">@color/fx_mobile_surface</color>
+    <color name="search_bar_widget_divider">@color/fx_mobile_outline_variant</color>
+    <dimen name="material_dialog_corner_radius">10dp</dimen>
+    <dimen name="m3_sys_shape_corner_value_extra_large">10dp</dimen>
+    <dimen name="bottom_sheet_corner_radius_28dp">10dp</dimen>
+    <!-- Every Material button in the older screens. -->
+    <style name="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+</resources>

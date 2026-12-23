@@ -2,15 +2,16 @@
 <!--
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
-     The star of Jelly's icon (ic_launcher_monochrome.xml), unchanged but for its size and colour.
+     The star of Jelly's icon (ic_launcher_monochrome.xml), unchanged but for its size and colour. The room on its left
+     is as wide as what upstream leaves on its right for the name.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="40dp"
+    android:width="51dp"
     android:height="40dp"
-    android:viewportWidth="48"
+    android:viewportWidth="61.2"
     android:viewportHeight="48">
     <group
-        android:translateX="-30"
+        android:translateX="-16.8"
         android:translateY="-30">
         <path
             android:fillColor="#FF4D84E9"

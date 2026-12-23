@@ -1,0 +1,48 @@
+diff --git a/mobile/android/fenix/app/src/main/res/xml/customization_preferences.xml b/mobile/android/fenix/app/src/main/res/xml/customization_preferences.xml
+index 9a2bca5e0..e744c46b3 100644
+--- a/mobile/android/fenix/app/src/main/res/xml/customization_preferences.xml
++++ b/mobile/android/fenix/app/src/main/res/xml/customization_preferences.xml
+@@ -9,6 +9,7 @@
+         android:layout="@layout/preference_cat_style"
+         android:title="@string/preferences_app_icon"
+         android:key="@string/pref_key_customization_category_app_icon"
++        app:isPreferenceVisible="false"
+         app:allowDividerBelow="false"
+         app:iconSpaceReserved="false">
+         <org.mozilla.fenix.iconpicker.ui.AppIconPreference
+diff --git a/mobile/android/fenix/app/src/main/res/xml/preferences.xml b/mobile/android/fenix/app/src/main/res/xml/preferences.xml
+index b18591d19..9efc40652 100644
+--- a/mobile/android/fenix/app/src/main/res/xml/preferences.xml
++++ b/mobile/android/fenix/app/src/main/res/xml/preferences.xml
+@@ -173,6 +173,7 @@
+ 
+         <androidx.preference.Preference
+             android:key="@string/pref_key_data_choices"
++            app:isPreferenceVisible="false"
+             app:iconSpaceReserved="false"
+             android:title="@string/preferences_data_collection" />
+ 
+@@ -215,6 +216,7 @@
+ 
+         <androidx.preference.Preference
+             android:key="@string/pref_key_firefox_labs"
++            app:isPreferenceVisible="false"
+             app:iconSpaceReserved="false"
+             android:title="@string/firefox_labs_title" />
+ 
+@@ -226,6 +228,7 @@
+ 
+         <androidx.preference.Preference
+             android:key="@string/pref_key_remote_improvements"
++            app:isPreferenceVisible="false"
+             android:title="@string/preferences_remote_improvements"
+             app:iconSpaceReserved="false" />
+ 
+@@ -253,6 +256,7 @@
+         android:layout="@layout/preference_category_no_icon_style">
+         <androidx.preference.Preference
+             android:key="@string/pref_key_rate"
++            app:isPreferenceVisible="false"
+             app:iconSpaceReserved="false"
+             android:title="@string/preferences_rate" />
+ 

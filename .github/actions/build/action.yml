@@ -24,7 +24,8 @@ runs:
       shell: bash
       run: |
         sdk=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
-        yes 2>/dev/null | "$sdk" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+        # Not "yes | sdkmanager": on GitHub's runners yes fails when its reader is done, and with pipefail the step too.
+        "$sdk" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null < <(yes 2>/dev/null)
     - name: Fetch Firefox and apply the patches
       shell: bash
       run: tools/fetch.sh

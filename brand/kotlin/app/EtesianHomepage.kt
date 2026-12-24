@@ -143,7 +143,7 @@ private fun NormalPage(state: HomepageState.Normal, interactor: HomepageInteract
         return
     }
     if (sites.isNotEmpty()) {
-        SmallHeader(stringResource(R.string.etesian_top_sites))
+        SmallHeader(stringResource(R.string.homepage_shortcuts_title))
         HugeList(sites)
     }
     CardList(stringResource(R.string.home_bookmarks_title), bookmarks)

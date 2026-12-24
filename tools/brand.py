@@ -74,18 +74,23 @@ def pictures(src, out):
     return count
 
 
+NAMES = BRAND / "res/values/etesian_names.xml"
+ENGLISH = ("values", "values-en-rGB", "values-en-rCA")
 ACCOUNT = "preferences_account_default_name_2"
 SIGN_IN = ("preferences_sign_in_description", "browser_menu_sign_in_caption_3")
 
 
 def texts(src, out, props, about):
     keep = [line[0] for line in read_list(BRAND / "texts.txt")]
+    ours = {name for _, name, _, _ in STRING.findall(NAMES.read_text())}
     found, account = {}, {}
     for folder in resource_folders(src):
         for file in folder.glob("values*/*.xml"):
             for before, name, after, text in STRING.findall(file.read_text(encoding="utf-8")):
                 if name in (ACCOUNT, *SIGN_IN):
                     account.setdefault(file.parent.name, {})[name] = text
+                if file.parent.name in ENGLISH and name in ours:
+                    continue
                 if "Firefox" not in text or any(fnmatch.fnmatchcase(name, k) for k in keep):
                     continue
                 attributes = re.sub(r'\s*tools:\w+="[^"]*"', "", f" {before}{after}").rstrip()
@@ -137,6 +142,17 @@ def about_page(out, props, lock):
     write(out / "res/values/etesian_about.xml", HEAD + f"<resources>\n{body}</resources>\n")
     return android_text(f"Based on Firefox {lock['version']} and Mozilla's GeckoView engine. "
                         "Not made or endorsed by Mozilla.")
+
+
+def english(src, out):
+    """Our wording of upstream's texts, also where upstream has the same text again for Britain or Canada."""
+    ours = NAMES.read_text()
+    names = {name for _, name, _, _ in STRING.findall(ours)}
+    upstream = "".join(f.read_text() for folder in resource_folders(src) for f in folder.glob("values/strings.xml"))
+    for name in sorted(names - {n for _, n, _, _ in STRING.findall(upstream)}):
+        sys.exit(f"brand/res/values/etesian_names.xml: nothing in upstream is called {name} any more")
+    for language in ENGLISH[1:]:
+        write(out / "res" / language / "etesian_names.xml", ours)
 
 
 def error_pages(src, out):
@@ -208,6 +224,7 @@ def main():
     shutil.copytree(BRAND / "kotlin", out / "kotlin")
     blank = pictures(src, out)
     count, languages = texts(src, out, props, about_page(out, props, lock))
+    english(src, out)
     error_pages(src, out)
     shortcuts(src, out, props)
     roles = colours(src, out)

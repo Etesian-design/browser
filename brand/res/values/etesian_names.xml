@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Our own words for upstream's texts in English; the other languages keep upstream's. tools/brand.py. -->
+<resources>
+    <!-- One name for the sites on the start page -->
+    <string name="homepage_shortcuts_title">Top sites</string>
+    <string name="homepage_shortcuts_show_all_content_description">Show all top sites</string>
+    <string name="homepage_shortcuts_add_shortcut">Add site</string>
+    <string name="top_sites_toggle_top_recent_sites_4">Top sites</string>
+    <string name="browser_menu_add_to_shortcuts">Add to top sites</string>
+    <string name="browser_menu_remove_from_shortcuts">Remove from top sites</string>
+    <string name="snackbar_added_to_shortcuts">Added to top sites</string>
+    <string name="top_sites_edit_dialog_title">Edit top site</string>
+    <string name="shortcut_name_hint">Name</string>
+    <string name="shortcut_url_hint">Address</string>
+
+    <!-- Your own history, bookmarks and tabs, not a service of Mozilla's -->
+    <string name="firefox_suggest_header">Suggestions</string>
+    <string name="preference_search_address_bar_fx_suggest">Suggestions from the browser</string>
+
+    <!-- Nothing there yet: said plainly -->
+    <string name="tab_manager_empty_tab_groups_page_header">No tab groups yet</string>
+    <string name="tab_manager_empty_synced_tabs_page_header">No synced tabs yet</string>
+    <string name="bookmark_empty_list_root_title">No bookmarks yet</string>
+
+    <!-- No capitals -->
+    <string name="edit_bookmark_snackbar_action">Edit</string>
+    <string name="snackbar_deleted_undo">Undo</string>
+    <string name="sync_sent_tab_error_snackbar_action">Retry</string>
+    <string name="qr_scanner_dialog_positive">Allow</string>
+    <string name="qr_scanner_dialog_negative">Deny</string>
+</resources>

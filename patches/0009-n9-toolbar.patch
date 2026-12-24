@@ -259,3 +259,18 @@ index 43b1cb1b2..ed87fb943 100644
  import mozilla.components.compose.browser.toolbar.store.BrowserToolbarStore
  import mozilla.components.compose.browser.toolbar.store.ToolbarGravity.Bottom
  import mozilla.components.compose.browser.toolbar.store.ToolbarGravity.Top
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ToolbarShortcut.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ToolbarShortcut.kt
+index e8f3dd030..34630b6f4 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ToolbarShortcut.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/ToolbarShortcut.kt
+@@ -59,8 +59,8 @@ internal val allShortcutOptions: List<ShortcutOption> =
+         ),
+         ShortcutOption(
+             ShortcutType.BOOKMARK,
+-            iconsR.drawable.mozac_ic_bookmark_24,
+-            R.string.toolbar_customize_shortcut_add_bookmark,
++            iconsR.drawable.mozac_ic_bookmark_tray_24,
++            R.string.library_bookmarks,
+             setOf(ShortcutAvailability.SIMPLE, ShortcutAvailability.EXPANDED, ShortcutAvailability.TAB_STRIP),
+         ),
+         ShortcutOption(

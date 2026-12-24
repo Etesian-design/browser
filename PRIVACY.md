@@ -1,7 +1,5 @@
 # Privacy notice
 
-**Draft, not yet reviewed by the owner of the project.** It describes Etesian Browser 162.0.2.
-
 Etesian Browser has no account, no advertising and no server of its own. We, the people who make it, receive nothing
 from it: no usage data, no crash reports, no addresses you visit. If you write to us on GitHub, GitHub shows us what you
 write there.
@@ -42,7 +40,7 @@ The app is built on Mozilla's Firefox and uses these services of Mozilla, which 
 |---|---|---|
 | Settings and signatures (`firefox.settings.services.mozilla.com`, `content-signature-2.cdn.mozilla.net`) | Lists the browser needs: search engines, certificates that are no longer valid, dangerous add-ons, tracker lists | From the first start, then regularly |
 | Attachments (`firefox-settings-attachments.cdn.mozilla.net`) | The larger files of those lists, such as the pictures of search engines | From the first start, then when they change |
-| Icons of well-known websites (`prod-images.merino.prod.webservices.mozgcp.net`) | Sharp icons for shortcuts and tabs. Which icon is asked for shows which well-known site you have there | When such an icon is first shown |
+| Icons of well-known websites (`prod-images.merino.prod.webservices.mozgcp.net`) | Sharp icons for top sites and tabs. Which icon is asked for shows which well-known site you have there | When such an icon is first shown |
 | Add-ons (`addons.mozilla.org`) | The add-on list, installing and updating | When you open Extensions, and regularly for the add-ons you have |
 | Translation (Mozilla's settings service) | The language files. The page is translated on your phone and not sent | When you translate a page |
 | Mozilla account (`accounts.firefox.com`, `firefox.com`) | Carries your bookmarks, history, tabs and passwords to your other devices, encrypted so that Mozilla can't read them | Only if you sign in |

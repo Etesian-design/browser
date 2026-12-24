@@ -329,7 +329,7 @@ private fun HugeText(text: String, maxLines: Int) {
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(first) }
                 append(text.trim().removePrefix(first))
             },
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,

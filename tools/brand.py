@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Makes the app's own names, pictures and colours from brand/ and the fetched source: tools/brand.py <src> <out>
 
-Writes <out>/res and <out>/AndroidManifest.xml, which brand/brand.gradle puts in the place of upstream's release branding
+Writes <out>/res, <out>/assets and <out>/AndroidManifest.xml, which brand/brand.gradle puts in the place of upstream's release branding
 (mobile/android/fenix/app/src/release). Android lets these win over the resources of the same name in the app and its
 libraries, so no file of upstream is changed, and texts and pictures that upstream adds later are covered too.
 <out>/kotlin is our own code, a folder for each of upstream's modules that brand.gradle adds it to.
@@ -139,6 +139,13 @@ def about_page(out, props, lock):
                         "Not made or endorsed by Mozilla.")
 
 
+def error_pages(src, out):
+    """Upstream's style sheet of the error pages with ours after it."""
+    name = "low_and_medium_risk_error_style.css"
+    theirs = (src / "mobile/android/fenix/app/src/main/assets" / name).read_text()
+    write(out / "assets" / name, theirs + "\n" + (BRAND / "assets/error_pages.css").read_text())
+
+
 def shortcuts(src, out, props):
     text = (src / "mobile/android/fenix/app/src/main/res/xml/shortcuts.xml").read_text()
     changed = re.sub(r'android:targetPackage="[^"]*"', f'android:targetPackage="{props["id"]}"', text)
@@ -149,17 +156,6 @@ def colours(src, out):
     """brand/colors.txt as Android resources and as Kotlin; a role that upstream dropped or renamed stops the build."""
     lines = read_list(BRAND / "colors.txt")
     themes = {"values": (1, "fx_mobile_"), "values-night": (2, "fx_mobile_"), "private": (3, "fx_mobile_private_")}
-    known = (src / "mobile/android/fenix/app/src/main/res/values/colors.xml").read_text()
-    for column, prefix in themes.values():
-        for line in lines:
-            if f'name="{prefix}{line[0]}"' not in known:
-                sys.exit(f"brand/colors.txt: upstream has no colour {prefix}{line[0]} any more")
-    table = {t: "".join(f'    <color name="{prefix}{line[0]}">{line[column]}</color>\n' for line in lines)
-             for t, (column, prefix) in themes.items()}
-    write(out / "res/values/etesian_colors.xml",
-          HEAD + f"<resources>\n{table['values']}{table['private']}</resources>\n")
-    write(out / "res/values-night/etesian_colors.xml", HEAD + f"<resources>\n{table['values-night']}</resources>\n")
-
     renamed = {"primary_inverse": "inversePrimary", "surface_inverse": "inverseSurface",
                "on_surface_inverse": "inverseOnSurface"}
     camel = {line[0]: renamed.get(line[0]) or re.sub(r"_(\w)", lambda m: m[1].upper(), line[0]) for line in lines}
@@ -167,6 +163,17 @@ def colours(src, out):
                      "/compose/base/theme/AcornColors.kt").read_text()
     # AcornColors has the roles that Material's own ColorScheme lacks.
     extra = set(re.findall(r"^    (\w+): Color,$", palette.split("class AcornColors(")[1].split(")")[0], re.M))
+    known = (src / "mobile/android/fenix/app/src/main/res/values/colors.xml").read_text()
+    table = dict.fromkeys(themes, "")
+    for theme, (column, prefix) in themes.items():
+        for line in lines:
+            if f'name="{prefix}{line[0]}"' in known:
+                table[theme] += f'    <color name="{prefix}{line[0]}">{line[column]}</color>\n'
+            elif camel[line[0]] not in extra:
+                sys.exit(f"brand/colors.txt: upstream has no colour {prefix}{line[0]} any more")
+    write(out / "res/values/etesian_colors.xml",
+          HEAD + f"<resources>\n{table['values']}{table['private']}</resources>\n")
+    write(out / "res/values-night/etesian_colors.xml", HEAD + f"<resources>\n{table['values-night']}</resources>\n")
     body = ""
     for column, theme in ((1, "Light"), (2, "Dark"), (3, "Private")):
         for receiver, mine in (("ColorScheme", False), ("AcornColors", True)):
@@ -201,6 +208,7 @@ def main():
     shutil.copytree(BRAND / "kotlin", out / "kotlin")
     blank = pictures(src, out)
     count, languages = texts(src, out, props, about_page(out, props, lock))
+    error_pages(src, out)
     shortcuts(src, out, props)
     roles = colours(src, out)
     manifest(src, out)

@@ -1,9 +1,10 @@
 # The colours of the app, in the N9 look: role | light | dark | private browsing.
 # tools/brand.py writes them twice, because upstream keeps them twice: as Android resources (fx_mobile_*) for the older
-# screens, and as Kotlin (EtesianColors.kt) for the Compose ones. The roles are upstream's; a new one stays upstream's.
+# screens (those it has there), and as Kotlin (EtesianColors.kt) for the Compose ones.
+# The roles are upstream's; a new one stays upstream's.
 # <role>                      <light>    <dark>     <private>
 primary                       #0088CC    #00A5E5    #C3A6F0
-on_primary                    #FFFFFF    #000000    #1B1330
+on_primary                    #FFFFFF    #FFFFFF    #1B1330
 primary_container             #00A5E5    #00A5E5    #6B45A8
 on_primary_container          #FFFFFF    #FFFFFF    #FFFFFF
 primary_inverse               #00A5E5    #0088CC    #6B45A8
@@ -11,8 +12,8 @@ secondary                     #666666    #B0B0B0    #C9BFDD
 on_secondary                  #FFFFFF    #000000    #1B1330
 secondary_container           #CCEDFA    #0B4660    #4B3578
 on_secondary_container        #191919    #FFFFFF    #FFFFFF
-tertiary                      #0088CC    #00A5E5    #C3A6F0
-on_tertiary                   #FFFFFF    #000000    #1B1330
+tertiary                      #0088CC    #0088CC    #C3A6F0
+on_tertiary                   #FFFFFF    #FFFFFF    #1B1330
 tertiary_container            #CCEDFA    #0B4660    #4B3578
 on_tertiary_container         #191919    #FFFFFF    #FFFFFF
 background                    #E9E9E9    #000000    #221A38
@@ -25,6 +26,7 @@ surface_inverse               #262626    #F4F4F4    #F4F4F4
 on_surface_inverse            #FFFFFF    #191919    #191919
 surface_bright                #FFFFFF    #262626    #3A2D59
 surface_dim                   #D6D6D6    #000000    #181228
+surface_dim_variant           #E9E9E9    #000000    #221A38
 surface_container             #E9E9E9    #000000    #221A38
 surface_container_high        #F4F4F4    #1C1C1C    #30254D
 surface_container_highest     #FFFFFF    #262626    #3A2D59

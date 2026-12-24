@@ -1,3 +1,53 @@
+diff --git a/mobile/android/android-components/components/compose/awesomebar/src/main/java/mozilla/components/compose/browser/awesomebar/internal/Suggestion.kt b/mobile/android/android-components/components/compose/awesomebar/src/main/java/mozilla/components/compose/browser/awesomebar/internal/Suggestion.kt
+index d69b19a15..fae2c7dd3 100644
+--- a/mobile/android/android-components/components/compose/awesomebar/src/main/java/mozilla/components/compose/browser/awesomebar/internal/Suggestion.kt
++++ b/mobile/android/android-components/components/compose/awesomebar/src/main/java/mozilla/components/compose/browser/awesomebar/internal/Suggestion.kt
+@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+@@ -34,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.core.graphics.drawable.toBitmap
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.browser.awesomebar.AwesomeBarColors
+ import mozilla.components.compose.browser.awesomebar.AwesomeBarOrientation
+@@ -163,7 +163,7 @@ private fun SuggestionIcon(
+         Image(
+             icon.asImageBitmap(),
+             contentDescription = null,
+-            modifier = Modifier.padding(top = 8.dp).clip(RoundedCornerShape(2.dp)).width(24.dp).height(24.dp),
++            modifier = Modifier.padding(top = 8.dp).clip(EtesianSquircle).width(24.dp).height(24.dp),
+             contentScale = ContentScale.Crop,
+         )
+         if (indicator != null) {
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/SelectableChip.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/SelectableChip.kt
+index 893a8da22..d70b0f8af 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/SelectableChip.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/SelectableChip.kt
+@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
+@@ -64,7 +65,7 @@ fun SelectableChip(
+                 null
+             },
+         colors = colors,
+-        shape = MaterialTheme.shapes.large,
++        shape = EtesianSquircle,
+     )
+ }
+ 
 diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt
 index 255218edf..66c79ade0 100644
 --- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/Switch.kt
@@ -11,42 +61,220 @@ index 255218edf..66c79ade0 100644
  ) {
      M3Switch(
          checked = checked,
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/badge/StatusBadge.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/badge/StatusBadge.kt
+index ca02742b5..8edee89b5 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/badge/StatusBadge.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/badge/StatusBadge.kt
+@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.information
+@@ -41,7 +42,7 @@ import mozilla.components.compose.base.theme.success
+ fun StatusBadge(
+     containerColor: Color,
+     modifier: Modifier = Modifier,
+-    shape: Shape = MaterialTheme.shapes.small,
++    shape: Shape = EtesianSquircle,
+     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+     status: @Composable () -> Unit,
+ ) {
+@@ -80,7 +81,7 @@ fun StatusBadge(
+     containerColor: Color,
+     modifier: Modifier = Modifier,
+     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+-    shape: Shape = MaterialTheme.shapes.small,
++    shape: Shape = EtesianSquircle,
+ ) {
+     StatusBadge(
+         modifier = modifier,
 diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
-index caabf2e7a..3864de769 100644
+index caabf2e7a..dfeb9aa97 100644
 --- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
 +++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/Button.kt
-@@ -104,6 +104,7 @@ fun FilledButton(
+@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
+@@ -104,6 +105,7 @@ fun FilledButton(
          onClick = onClick,
          modifier = modifier,
          enabled = enabled,
-+        shape = MaterialTheme.shapes.medium,
++        shape = EtesianSquircle,
          contentPadding = AcornTheme.buttonContentPadding(),
          colors =
              ButtonDefaults.buttonColors(
-@@ -138,6 +139,7 @@ fun FilledButton(
+@@ -138,6 +140,7 @@ fun FilledButton(
          onClick = onClick,
          modifier = modifier,
          enabled = enabled,
-+        shape = MaterialTheme.shapes.medium,
++        shape = EtesianSquircle,
          contentPadding = AcornTheme.buttonContentPadding(),
          colors =
              ButtonDefaults.buttonColors(
-@@ -183,6 +185,7 @@ fun OutlinedButton(
+@@ -183,6 +186,7 @@ fun OutlinedButton(
                  contentColor = contentColor,
                  containerColor = containerColor,
              ),
-+        shape = MaterialTheme.shapes.medium,
++        shape = EtesianSquircle,
          contentPadding = AcornTheme.buttonContentPadding(),
          border = enabled.getBorderColor(outlineColor),
      ) {
-@@ -222,6 +225,7 @@ fun DestructiveButton(
+@@ -222,6 +226,7 @@ fun DestructiveButton(
                  contentColor = contentColor,
                  containerColor = containerColor,
              ),
-+        shape = MaterialTheme.shapes.medium,
++        shape = EtesianSquircle,
          contentPadding = AcornTheme.buttonContentPadding(),
          border = enabled.getBorderColor(contentColor),
      ) {
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/ExtendedFloatingActionButton.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/ExtendedFloatingActionButton.kt
+index 21a9e8159..76224c9fb 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/ExtendedFloatingActionButton.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/ExtendedFloatingActionButton.kt
+@@ -36,6 +36,7 @@ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.semantics.clearAndSetSemantics
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.modifier.thenConditional
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.ui.icons.R as iconsR
+@@ -117,6 +118,7 @@ fun ExtendedFloatingActionButton(
+     M3FloatingActionButton(
+         onClick = onClick,
+         modifier = modifier,
++        shape = EtesianSquircle,
+         containerColor = colors.containerColor,
+         contentColor = colors.contentColor,
+         elevation = elevation,
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/FloatingActionButton.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/FloatingActionButton.kt
+index 4ca27d732..1f14d7658 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/FloatingActionButton.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/FloatingActionButton.kt
+@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.painter.Painter
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.modifier.animateRotation
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.ui.icons.R as iconsR
+@@ -92,6 +93,7 @@ fun FloatingActionButton(
+     M3FloatingActionButton(
+         onClick = onClick,
+         modifier = modifier,
++        shape = EtesianSquircle,
+         containerColor = colors.containerColor,
+         contentColor = colors.contentColor,
+         elevation = elevation,
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/IconButton.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/IconButton.kt
+index ea66d7ce0..860c88df4 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/IconButton.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/IconButton.kt
+@@ -25,6 +25,7 @@ import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.contentDescription
+@@ -32,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
+@@ -81,9 +83,10 @@ fun IconButton(
+                         }
+                     }
+                     .minimumInteractiveComponentSize()
++                    .clip(EtesianSquircle)
+                     .clickable(
+                         interactionSource = interactionSource,
+-                        indication = ripple(bounded = false, radius = RippleRadius),
++                        indication = ripple(radius = RippleRadius),
+                         enabled = enabled,
+                         onClickLabel = onClickLabel,
+                         role = Role.Button,
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/TextButton.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/TextButton.kt
+index f80851c6e..9d47613c5 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/TextButton.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/TextButton.kt
+@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
+@@ -51,6 +52,7 @@ fun TextButton(
+         onClick = onClick,
+         modifier = modifier,
+         enabled = enabled,
++        shape = EtesianSquircle,
+         colors = colors,
+         border = border,
+     ) {
+@@ -87,6 +89,7 @@ fun TextButton(
+         onClick = onClick,
+         modifier = modifier,
+         enabled = enabled,
++        shape = EtesianSquircle,
+         colors = colors,
+         border = border,
+     ) {
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/snackbar/Snackbar.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/snackbar/Snackbar.kt
+index 764deb9fe..e0304397e 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/snackbar/Snackbar.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/snackbar/Snackbar.kt
+@@ -10,6 +10,7 @@ import androidx.compose.material3.ButtonDefaults
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.Snackbar as M3Snackbar
+ import androidx.compose.material3.SnackbarData as M3SnackbarData
++import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.SnackbarDefaults
+ import androidx.compose.material3.SnackbarDuration
+ import androidx.compose.material3.SnackbarVisuals as M3SnackbarVisuals
+@@ -92,6 +93,7 @@ fun Snackbar(
+             action = actionComposable,
+             dismissAction = dismissActionComposable,
+             actionOnNewLine = actionOnNewLine,
++            shape = MaterialTheme.shapes.medium,
+         ) {
+             Column {
+                 val visuals = snackbarData.visuals as? SnackbarVisuals
+diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/textfield/TextField.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/textfield/TextField.kt
+index 2d668ec6b..f57b56c64 100644
+--- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/textfield/TextField.kt
++++ b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/textfield/TextField.kt
+@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.ui.icons.R
+ 
+@@ -143,6 +144,7 @@ fun TextField(
+         singleLine = singleLine,
+         maxLines = maxLines,
+         minLines = minLines,
++        shape = EtesianSquircle,
+     )
+ }
+ 
 diff --git a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt b/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt
 index 87dc7f061..90df61c5d 100644
 --- a/mobile/android/android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/AcornColors.kt
@@ -164,6 +392,19 @@ index dc1dd162f..99e7e31e7 100644
                          .background(color = MaterialTheme.colorScheme.surfaceContainerHighest),
                  verticalAlignment = Alignment.CenterVertically,
              ) {
+diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/AnimatedPillButton.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/AnimatedPillButton.kt
+index 0e617e149..c912bb137 100644
+--- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/AnimatedPillButton.kt
++++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/AnimatedPillButton.kt
+@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
 index ed2126284..dbfc76b07 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
@@ -177,6 +418,28 @@ index ed2126284..dbfc76b07 100644
                              )
                              .padding(
                                  start =
+diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/SearchSelector.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/SearchSelector.kt
+index a8c3408aa..5f0928854 100644
+--- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/SearchSelector.kt
++++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/SearchSelector.kt
+@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+@@ -96,7 +96,7 @@ fun SearchSelector(
+                     }
+                 },
+         shape = CircleShape,
+-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
++        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
+     ) {
+         Row(
 diff --git a/mobile/android/fenix/app/nimbus.fml.yaml b/mobile/android/fenix/app/nimbus.fml.yaml
 index a55c5fd4c..0637966c5 100644
 --- a/mobile/android/fenix/app/nimbus.fml.yaml
@@ -190,6 +453,55 @@ index a55c5fd4c..0637966c5 100644
  
    default-expanded-toolbar:
      description: Default expanded (bottom navigation) toolbar state for new users.
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarksScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarksScreen.kt
+index c7a9683ae..7ec2e1af1 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarksScreen.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarksScreen.kt
+@@ -778,7 +778,7 @@ private fun BookmarksListTopBarActionsSelections(
+             contentDescription = stringResource(R.string.content_description_menu),
+         ) {
+             Icon(
+-                painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                 contentDescription = null,
+                 tint = iconColor,
+             )
+@@ -829,7 +829,7 @@ private fun BookmarksListTopBarActionsFolderSelections(
+             contentDescription = stringResource(R.string.content_description_menu),
+         ) {
+             Icon(
+-                painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                 contentDescription = null,
+                 tint = iconColor,
+             )
+@@ -905,7 +905,7 @@ private fun BookmarksListTopBarActionsNoSelection(
+                 contentDescription = stringResource(R.string.bookmark_import_bookmarks_button_content_description),
+             ) {
+                 Icon(
+-                    painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                    painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                     contentDescription = null,
+                     tint = MaterialTheme.colorScheme.onSurface,
+                 )
+@@ -1097,7 +1097,7 @@ private fun RootEmptyContent(
+     Text(
+         text = stringResource(R.string.bookmark_empty_list_root_title),
+         color = MaterialTheme.colorScheme.onSurface,
+-        style = FirefoxTheme.typography.headline6,
++        style = FirefoxTheme.typography.headline5,
+         textAlign = TextAlign.Center,
+     )
+ 
+@@ -1126,7 +1126,7 @@ private fun FolderEmptyContent() {
+     Text(
+         text = stringResource(R.string.bookmark_empty_list_title),
+         color = MaterialTheme.colorScheme.onSurface,
+-        style = FirefoxTheme.typography.headline6,
++        style = FirefoxTheme.typography.headline5,
+     )
+ 
+     Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static100))
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
 index 4b87f024a..c12e6e296 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
@@ -203,6 +515,19 @@ index 4b87f024a..c12e6e296 100644
                      contentDescription = R.string.content_description_menu,
                      highlighted =
                          BrowserMenuConfiguration.hasNotificationToShow(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/applinks/AppLinksPromptFragment.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/applinks/AppLinksPromptFragment.kt
+index 320fa7e2c..9d4aef0e5 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/applinks/AppLinksPromptFragment.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/applinks/AppLinksPromptFragment.kt
+@@ -325,7 +325,7 @@ private fun AppLinkDetailsSection(config: AppLinkRedirectConfig, initialExpanded
+     var isExpanded by remember { mutableStateOf(initialExpanded) }
+ 
+     Column(
+-        modifier = Modifier.clip(shape = RoundedCornerShape(28.dp)),
++        modifier = Modifier.clip(shape = MaterialTheme.shapes.large),
+         verticalArrangement = Arrangement.spacedBy(2.dp),
+     ) {
+         AppLinkItem(
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt
 index 71907d12a..1b2124819 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStrip.kt
@@ -228,6 +553,36 @@ index 71907d12a..1b2124819 100644
                  )
              } else {
                  null
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripCard.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripCard.kt
+index 8847545f4..3f9bc629f 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripCard.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripCard.kt
+@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.MaterialTheme
+@@ -21,7 +20,7 @@ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+-import mozilla.components.compose.base.theme.AcornCorners
++import mozilla.components.compose.base.EtesianSquircle
+ import org.mozilla.fenix.theme.FirefoxTheme
+ 
+ internal val defaultTabStripCardElevation = 0.dp
+@@ -44,7 +43,7 @@ fun TabStripCard(
+     content: @Composable () -> Unit,
+ ) {
+     Card(
+-        shape = RoundedCornerShape(AcornCorners.full),
++        shape = EtesianSquircle,
+         colors = CardDefaults.cardColors(containerColor = backgroundColor),
+         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
+         border = border,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt
 index f3e0d4b94..a7c580839 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/tabstrip/TabStripColors.kt
@@ -254,6 +609,40 @@ index f3e0d4b94..a7c580839 100644
                          inactiveColor = Color.Transparent,
                      ),
                  tabItemContentColors = defaultTabItemContentColors(),
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomizeMenuPopup.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomizeMenuPopup.kt
+index 207e556b9..2ac8afe94 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomizeMenuPopup.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/CustomizeMenuPopup.kt
+@@ -6,7 +6,6 @@ package org.mozilla.fenix.components.menu.compose
+ 
+ import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+@@ -44,7 +43,7 @@ internal fun CustomizeMenuPopup(
+         properties = PopupProperties(focusable = true, dismissOnClickOutside = true),
+     ) {
+         Surface(
+-            shape = RoundedCornerShape(28.dp),
++            shape = MaterialTheme.shapes.large,
+             color = MaterialTheme.colorScheme.surfaceBright,
+             shadowElevation = 6.dp,
+             modifier = Modifier.clickable(onClick = onCustomizeMenuClick),
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
+index 834af4174..4d9439480 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
+@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.defaultMinSize
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.wrapContentHeight
+ import androidx.compose.foundation.layout.wrapContentSize
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.ListItemDefaults
+ import androidx.compose.material3.MaterialTheme
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
 index a27e4cbf0..d53bbf599 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
@@ -281,10 +670,18 @@ index 2338573bd..931c3ad86 100644
                  onClick = MenuClicked,
              )
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
-index 10d2a08d5..3314ac75c 100644
+index 10d2a08d5..86306f35a 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt
-@@ -26,13 +26,14 @@ import androidx.compose.ui.unit.dp
+@@ -10,7 +10,6 @@ import androidx.compose.foundation.background
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+@@ -26,13 +25,14 @@ import androidx.compose.ui.unit.dp
  import mozilla.components.browser.icons.IconRequest
  import mozilla.components.browser.icons.compose.Placeholder
  import mozilla.components.browser.icons.compose.WithIcon
@@ -300,6 +697,149 @@ index 10d2a08d5..3314ac75c 100644
  
  /**
   * Load and display the favicon of a particular website.
+@@ -107,7 +107,7 @@ fun Favicon(
+     @DrawableRes imageResource: Int,
+     size: Dp,
+     modifier: Modifier = Modifier,
+-    shape: Shape = RoundedCornerShape(2.dp),
++    shape: Shape = FAVICON_ROUNDED_CORNER_SHAPE,
+ ) {
+     Favicon(
+         size = size,
+@@ -136,7 +136,7 @@ fun Favicon(
+ private fun Favicon(
+     size: Dp,
+     modifier: Modifier = Modifier,
+-    shape: Shape = RoundedCornerShape(2.dp),
++    shape: Shape = FAVICON_ROUNDED_CORNER_SHAPE,
+     content: @Composable () -> Unit,
+ ) {
+     if (inComposePreview) {
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailImage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailImage.kt
+index 1dc835697..1b7ee3bbf 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailImage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailImage.kt
+@@ -33,6 +33,7 @@ import androidx.compose.ui.util.trace
+ import kotlinx.coroutines.launch
+ import mozilla.components.browser.state.state.TabSessionState
+ import mozilla.components.browser.state.state.createTab
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.information
+ import mozilla.components.compose.base.utils.LocalUnderTest
+ import mozilla.components.compose.base.utils.inComposePreview
+@@ -189,14 +190,14 @@ private fun FallbackContent(
+             Image(
+                 bitmap = icon,
+                 contentDescription = contentDescription,
+-                modifier = Modifier.size(FallbackIconSize).clip(MaterialTheme.shapes.small),
++                modifier = Modifier.size(FallbackIconSize).clip(EtesianSquircle),
+                 contentScale = ContentScale.FillWidth,
+             )
+         } else if (tabUrl == ABOUT_HOME_URL) {
+             Image(
+                 painter = painterResource(id = R.drawable.ic_firefox),
+                 contentDescription = null,
+-                modifier = Modifier.size(FallbackIconSize).clip(MaterialTheme.shapes.small),
++                modifier = Modifier.size(FallbackIconSize).clip(EtesianSquircle),
+             )
+         } else {
+             Favicon(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ExpandableListHeader.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ExpandableListHeader.kt
+index 5f5896075..a18a2547b 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ExpandableListHeader.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ExpandableListHeader.kt
+@@ -48,8 +48,8 @@ import org.mozilla.fenix.theme.FirefoxTheme
+ fun ExpandableListHeader(
+     headerText: String,
+     headerTextStyle: TextStyle = FirefoxTheme.typography.headline8,
+-    headerTextColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+-    iconTint: Color = MaterialTheme.colorScheme.onPrimaryContainer,
++    headerTextColor: Color = MaterialTheme.colorScheme.onSurface,
++    iconTint: Color = MaterialTheme.colorScheme.onSurface,
+     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+     expanded: Boolean? = null,
+     expandActionContentDescription: String? = null,
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ListItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ListItem.kt
+index 0f9a22f8d..fbd723377 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ListItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/list/ListItem.kt
+@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.defaultMinSize
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Checkbox
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.ListItemColors
+@@ -40,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.graphics.painter.Painter
+@@ -62,6 +62,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+ import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.Switch
+ import mozilla.components.compose.base.badge.BADGE_SIZE_SMALL
+ import mozilla.components.compose.base.badge.BadgedIcon
+@@ -177,7 +178,7 @@ fun FaviconListItem(
+     label: String,
+     url: String,
+     modifier: Modifier = Modifier,
+-    faviconShape: Shape = RoundedCornerShape(2.dp),
++    faviconShape: Shape = EtesianSquircle,
+     labelModifier: Modifier = Modifier,
+     description: String? = null,
+     maxDescriptionLines: Int = 1,
+@@ -203,7 +204,7 @@ fun FaviconListItem(
+                 Image(
+                     painter = faviconPainter,
+                     contentDescription = null,
+-                    modifier = Modifier.size(ICON_SIZE),
++                    modifier = Modifier.size(ICON_SIZE).clip(faviconShape),
+                 )
+             } else {
+                 Favicon(
+@@ -554,7 +555,7 @@ fun SelectableFaviconListItem(
+                         Image(
+                             painter = faviconPainter,
+                             contentDescription = null,
+-                            modifier = Modifier.size(ICON_SIZE),
++                            modifier = Modifier.size(ICON_SIZE).clip(EtesianSquircle),
+                         )
+                     } else {
+                         Favicon(url = url, size = ICON_SIZE)
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsScreen.kt
+index 79ae556b8..c3b0f5f6e 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsScreen.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsScreen.kt
+@@ -556,7 +556,7 @@ private fun EmptyState(modifier: Modifier = Modifier) {
+         Text(
+             text = stringResource(id = R.string.download_empty_message_2),
+             color = MaterialTheme.colorScheme.onSurface,
+-            style = FirefoxTheme.typography.headline6,
++            style = FirefoxTheme.typography.headline5,
+         )
+ 
+         Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static100))
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsTopAppBar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsTopAppBar.kt
+index b6d161261..7e6865b8e 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsTopAppBar.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/downloads/listscreen/DownloadsTopAppBar.kt
+@@ -94,7 +94,7 @@ private fun DownloadsTopAppBarPreview() {
+                     contentDescription = stringResource(R.string.content_description_menu),
+                 ) {
+                     Icon(
+-                        painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                        painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                         contentDescription = null,
+                         tint = MaterialTheme.colorScheme.inverseOnSurface,
+                     )
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
 index f562642a5..a474d21be 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserSimpleToolbar.kt
@@ -365,6 +905,126 @@ index a5d0312e7..10cccdc8e 100644
  import androidx.compose.material3.Card
  import androidx.compose.material3.CardDefaults
  import androidx.compose.material3.Icon
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/listentopage/FloatingPanel.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/listentopage/FloatingPanel.kt
+index c337e215e..86cd912cd 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/listentopage/FloatingPanel.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/listentopage/FloatingPanel.kt
+@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.RowScope
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.Icon
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/pdf/ui/PdfTools.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/pdf/ui/PdfTools.kt
+index 0f4030919..4dc84a5d8 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/pdf/ui/PdfTools.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/pdf/ui/PdfTools.kt
+@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.CircleShape
++import mozilla.components.compose.base.EtesianSquircle as CircleShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.Icon
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/LoginDetailsScreen.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/LoginDetailsScreen.kt
+index b32751b19..058628f35 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/LoginDetailsScreen.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/logins/ui/LoginDetailsScreen.kt
+@@ -154,7 +154,7 @@ private fun LoginDetailTopBar(
+                     contentDescription = stringResource(R.string.login_detail_menu_button_content_description),
+                 ) {
+                     Icon(
+-                        painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                        painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                         contentDescription = null,
+                     )
+                 }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelBanner.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelBanner.kt
+index a37791022..87874ca88 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelBanner.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelBanner.kt
+@@ -42,7 +42,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+ import androidx.compose.ui.unit.dp
+-import mozilla.components.compose.base.theme.surfaceDimVariant
+ import mozilla.components.ui.icons.R as iconsR
+ import org.mozilla.fenix.R
+ import org.mozilla.fenix.theme.FirefoxTheme
+@@ -68,7 +67,7 @@ private fun protectionPanelBannerContent(
+     isTrackingProtectionEnabled: Boolean,
+     numberOfTrackersBlocked: Int,
+ ): ProtectionPanelBannerContent {
+-    val defaultBackground = MaterialTheme.colorScheme.surfaceDimVariant
++    val defaultBackground = MaterialTheme.colorScheme.surfaceContainerHighest
+     val appName = stringResource(id = R.string.app_name_firefox)
+     val protectedTitle = stringResource(id = R.string.protection_panel_banner_protected_title, appName)
+     return when {
+@@ -105,7 +104,6 @@ private fun protectionPanelBannerContent(
+                         stringResource(id = R.string.protection_panel_banner_protected_no_blocked_trackers_description)
+                     },
+                 backgroundColor = defaultBackground,
+-                isGradient = true,
+             )
+     }
+ }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelHeader.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelHeader.kt
+index 80ba8f4e1..1ff9d90d3 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelHeader.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/trustpanel/ui/ProtectionPanelHeader.kt
+@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.MaterialTheme
+@@ -42,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.theme.PreviewThemeProvider
+ import mozilla.components.compose.base.theme.Theme
+ import mozilla.components.support.ktx.kotlin.tryGetHostFromUrl
+@@ -53,7 +53,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
+ 
+ private val ICON_SIZE = 16.dp
+ private val ICON_PADDING = 8.dp
+-private val INNER_ICON_SHAPE = RoundedCornerShape(0.dp)
++private val INNER_ICON_SHAPE = EtesianSquircle
+ private const val SECURE_CONNECTION_LINK_MAX_WIDTH_FRACTION = 2f / 3f
+ 
+ internal const val SECURE_CONNECTION_LINK_TEST_TAG = "unified.trust.panel.secure.connection"
+@@ -208,10 +208,11 @@ internal fun ProtectionPanelIcon(
+             modifier =
+                 Modifier.background(
+                         color = MaterialTheme.colorScheme.surfaceContainerLowest,
+-                        shape = MaterialTheme.shapes.extraSmall,
++                        shape = EtesianSquircle,
+                     )
+                     .padding(all = ICON_PADDING)
+-                    .size(ICON_SIZE),
++                    .size(ICON_SIZE)
++                    .clip(INNER_ICON_SHAPE),
+         )
+     } else {
+         Favicon(
+@@ -219,7 +220,7 @@ internal fun ProtectionPanelIcon(
+             modifier =
+                 Modifier.background(
+                         color = MaterialTheme.colorScheme.surfaceContainerLowest,
+-                        shape = MaterialTheme.shapes.extraSmall,
++                        shape = EtesianSquircle,
+                     )
+                     .padding(all = ICON_PADDING),
+             size = ICON_SIZE,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt
 index b80504d3b..8770325ba 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/TabGroupsStripContent.kt
@@ -378,8 +1038,30 @@ index b80504d3b..8770325ba 100644
  import androidx.compose.material3.Icon
  import androidx.compose.material3.MaterialTheme
  import androidx.compose.runtime.Composable
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/banner/TabsTrayBanner.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/banner/TabsTrayBanner.kt
+index 6a8b6da84..1acadd7f2 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/banner/TabsTrayBanner.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/banner/TabsTrayBanner.kt
+@@ -262,7 +262,7 @@ private fun TabPageBanner(
+                             topStartPercent = 50,
+                             topEndPercent = 50,
+                         ),
+-                    color = MaterialTheme.colorScheme.onSurface,
++                    color = MaterialTheme.colorScheme.primary,
+                 )
+             },
+             divider = {},
+@@ -499,7 +499,7 @@ private fun MultiSelectBanner(
+                 )
+ 
+                 Icon(
+-                    painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                    painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                     contentDescription = null,
+                 )
+             }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
-index 126baf607..66e8a0031 100644
+index 126baf607..daefe9398 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/fab/TabManagerFloatingToolbar.kt
 @@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.Spacer
@@ -391,6 +1073,15 @@ index 126baf607..66e8a0031 100644
  import androidx.compose.material3.AlertDialog
  import androidx.compose.material3.Card
  import androidx.compose.material3.CardDefaults
+@@ -217,7 +217,7 @@ private fun FloatingToolbarActions(
+                 modifier = Modifier.testTag(TabsTrayTestTag.THREE_DOT_BUTTON),
+             ) {
+                 Icon(
+-                    painter = painterResource(iconsR.drawable.mozac_ic_more_vertical_round_24),
++                    painter = painterResource(iconsR.drawable.mozac_ic_app_menu_24),
+                     contentDescription = null,
+                 )
+ 
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt
 index 54e6f1244..5df9d5814 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/syncedtabs/SyncedTabsList.kt
@@ -404,3 +1095,152 @@ index 54e6f1244..5df9d5814 100644
  import androidx.compose.material3.Card
  import androidx.compose.material3.CardDefaults
  import androidx.compose.material3.MaterialTheme
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/BasicTabListItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/BasicTabListItem.kt
+index 3d01a17c2..a9e460a2c 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/BasicTabListItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/BasicTabListItem.kt
+@@ -4,7 +4,6 @@
+ 
+ package org.mozilla.fenix.tabstray.ui.tabitems
+ 
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.runtime.Composable
+@@ -14,7 +13,7 @@ import androidx.compose.ui.graphics.painter.Painter
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+-import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.support.ktx.util.URLStringUtils
+ import mozilla.components.ui.icons.R as iconsR
+ import org.mozilla.fenix.R
+@@ -22,7 +21,7 @@ import org.mozilla.fenix.compose.Favicon
+ import org.mozilla.fenix.compose.list.FaviconListItem
+ import org.mozilla.fenix.theme.FirefoxTheme
+ 
+-private val FaviconShape = RoundedCornerShape(2.dp)
++private val FaviconShape = EtesianSquircle
+ 
+ /**
+  * Basic tab list item used to display a Tab with its title, URL, and [Favicon] with an optional close icon button at
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt
+index 9842e6462..6a5c7eddc 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt
+@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.testTag
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.RadioCheckmark
+ import mozilla.components.compose.base.RadioCheckmarkColors
+ import mozilla.components.compose.base.button.IconButton
+@@ -55,7 +56,6 @@ import mozilla.components.compose.base.menu.DropdownMenu
+ import mozilla.components.compose.base.menu.MenuItem
+ import mozilla.components.compose.base.modifier.thenConditional
+ import mozilla.components.compose.base.text.Text
+-import mozilla.components.compose.base.theme.AcornCorners
+ import mozilla.components.compose.base.theme.layout.AcornLayout
+ import mozilla.components.support.utils.ext.isLandscape
+ import mozilla.components.ui.colors.NovaColors
+@@ -162,7 +162,7 @@ internal fun BoxScope.MediaPlaybackIndicator(isMediaActive: Boolean) {
+                 Modifier.align(Alignment.BottomEnd)
+                     .padding(FirefoxTheme.layout.space.static100)
+                     .testTag(TabsTrayTestTag.TAB_ITEM_MEDIA_INDICATOR),
+-            shape = RoundedCornerShape(AcornCorners.full),
++            shape = EtesianSquircle,
+             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+         ) {
+             Icon(
+@@ -419,7 +419,7 @@ fun tabItemConditionalBorder(selectionState: TabsTrayItemSelectionState): Border
+ @Composable
+ @ReadOnlyComposable
+ fun tabItemBorderFocused(): BorderStroke {
+-    return BorderStroke(width = FirefoxTheme.layout.border.heaviest, brush = FirefoxTheme.gradients.tabOutline.brush)
++    return BorderStroke(width = FirefoxTheme.layout.border.heaviest, color = MaterialTheme.colorScheme.primary)
+ }
+ 
+ /**
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/TabGridTabItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/TabGridTabItem.kt
+index b5ca7c199..3cf573df8 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/TabGridTabItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/TabGridTabItem.kt
+@@ -49,6 +49,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.unit.dp
+ import mozilla.components.browser.state.state.TabSessionState
++import mozilla.components.compose.base.EtesianSquircle
+ import mozilla.components.compose.base.button.IconButton
+ import mozilla.components.compose.base.theme.ThemedValue
+ import mozilla.components.compose.base.theme.ThemedValueProvider
+@@ -270,7 +271,7 @@ private fun TabIcon(tab: TabsTrayItem.Tab) {
+         Image(
+             bitmap = icon.asImageBitmap(),
+             contentDescription = null,
+-            modifier = Modifier.size(TabHeaderFaviconSize),
++            modifier = Modifier.size(TabHeaderFaviconSize).clip(EtesianSquircle),
+         )
+     } else if (tab.url == ABOUT_HOME_URL) {
+         Image(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/NormalTabsPage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/NormalTabsPage.kt
+index 6596a4671..c8946ab5a 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/NormalTabsPage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/NormalTabsPage.kt
+@@ -232,7 +232,7 @@ private fun EmptyNormalTabsPage(
+                 Text(
+                     text = stringResource(id = R.string.tab_manager_empty_normal_tabs_page_header),
+                     textAlign = TextAlign.Center,
+-                    style = FirefoxTheme.typography.headline7,
++                    style = FirefoxTheme.typography.headline5,
+                 )
+             }
+         }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/PrivateTabsPage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/PrivateTabsPage.kt
+index 97ae4ecc0..e073bc972 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/PrivateTabsPage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/PrivateTabsPage.kt
+@@ -111,7 +111,7 @@ private fun EmptyPrivateTabsPage(modifier: Modifier = Modifier) {
+             Text(
+                 text = stringResource(id = R.string.tab_manager_empty_private_tabs_page_header),
+                 textAlign = TextAlign.Center,
+-                style = FirefoxTheme.typography.headline7,
++                style = FirefoxTheme.typography.headline5,
+             )
+ 
+             Spacer(modifier = Modifier.height(4.dp))
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/SyncedTabsPage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/SyncedTabsPage.kt
+index c6d3862ec..6df688ebf 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/SyncedTabsPage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/SyncedTabsPage.kt
+@@ -92,7 +92,7 @@ private fun UnauthenticatedSyncedTabsPage(
+             Text(
+                 text = stringResource(id = R.string.tab_manager_empty_synced_tabs_page_header),
+                 textAlign = TextAlign.Center,
+-                style = FirefoxTheme.typography.headline7,
++                style = FirefoxTheme.typography.headline5,
+             )
+ 
+             Spacer(modifier = Modifier.height(4.dp))
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabGroupsPage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabGroupsPage.kt
+index d26418153..7b2401c78 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabGroupsPage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabpage/TabGroupsPage.kt
+@@ -118,7 +118,6 @@ private fun EmptyTabGroupsPage(modifier: Modifier = Modifier) {
+                 painter = painterResource(id = iconsR.drawable.mozac_ic_tab_group_24),
+                 contentDescription = null,
+                 modifier = Modifier.size(72.dp),
+-                tint = MaterialTheme.colorScheme.surfaceContainerHighest,
+             )
+ 
+             Spacer(modifier = Modifier.height(8.dp))
+@@ -126,7 +125,7 @@ private fun EmptyTabGroupsPage(modifier: Modifier = Modifier) {
+             Text(
+                 text = stringResource(id = R.string.tab_manager_empty_tab_groups_page_header),
+                 textAlign = TextAlign.Center,
+-                style = FirefoxTheme.typography.headline7,
++                style = FirefoxTheme.typography.headline5,
+             )
+ 
+             Spacer(modifier = Modifier.height(4.dp))

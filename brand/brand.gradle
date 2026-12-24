@@ -37,6 +37,7 @@ gradle.beforeProject { project ->
             android.sourceSets.getByName('release') { set ->
                 set.manifest.srcFile("$branding/AndroidManifest.xml")
                 set.res.setSrcDirs(["$branding/res"])
+                set.assets.srcDir("$branding/assets")
             }
         }
     }

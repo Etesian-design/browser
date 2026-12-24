@@ -35,6 +35,8 @@
     <dimen name="material_dialog_corner_radius">10dp</dimen>
     <dimen name="m3_sys_shape_corner_value_extra_large">10dp</dimen>
     <dimen name="bottom_sheet_corner_radius_28dp">10dp</dimen>
+    <!-- The fields of the older screens. -->
+    <dimen name="mtrl_shape_corner_size_small_component">16dp</dimen>
     <!-- Page titles: thin, as in Etesian's other apps. The headings between settings: in the accent colour. -->
     <style name="AppBarTitleTextStyle">
         <item name="android:textColor">?attr/colorOnSurface</item>
@@ -54,9 +56,9 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">32%</item>
     </style>
-    <!-- Every Material button in the older screens. -->
+    <!-- Every Material button in the older screens: as near to a squircle's ends as these screens can draw. -->
     <style name="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">10dp</item>
+        <item name="cornerSize">40%</item>
     </style>
 </resources>

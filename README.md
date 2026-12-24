@@ -23,7 +23,7 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 - Sponsored shortcuts, stories and Mozilla's VPN offer are off.
 - Settings for what is switched off, and Mozilla's choice of app icons, are hidden.
 - The About page is short: what the app is based on, and links to our own pages instead of Mozilla's.
-- It looks like the rest of Etesian: colours, corners, thin titles, switches, the menu's sign and the shape of site icons.
+- It looks like the rest of Etesian: colours, corners, thin titles, switches, the menu's sign, and squircles for buttons and site icons.
 - Page summaries (shaking the phone) are off: they need Mozilla's own service.
 - It asks which search engine to use at the first start, with none chosen beforehand.
 - Searches carry no partner codes, for any search engine of Mozilla's list.

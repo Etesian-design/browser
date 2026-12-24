@@ -16,8 +16,8 @@ empty ic_pride
 empty ic_retro_2004
 empty bookmarks_folder_illustration
 empty delete_me
+empty ic_etp_artwork
 empty microsurvey_success
-empty protection_panel_not_*
 empty review_prompt_*
 empty terms_of_use_hero*
 empty fenix_search_widget

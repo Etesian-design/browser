@@ -6,7 +6,7 @@ brand | It has its own name, icon and app id, and Mozilla's names, logos and dra
 0002-no-adverts-on-the-home-page.patch | Sponsored shortcuts, stories and Mozilla's VPN offer are off.
 0003-settings-without-mozilla-only-rows.patch | Settings for what is switched off, and Mozilla's choice of app icons, are hidden.
 0004-about-page.patch | The About page is short: what the app is based on, and links to our own pages instead of Mozilla's.
-0005-etesian-look.patch | It looks like the rest of Etesian: colours, corners, thin titles, switches, the menu's sign and the shape of site icons.
+0005-etesian-look.patch | It looks like the rest of Etesian: colours, corners, thin titles, switches, the menu's sign, and squircles for buttons and site icons.
 0006-no-page-summaries.patch | Page summaries (shaking the phone) are off: they need Mozilla's own service.
 0007-ask-for-the-search-engine.patch | It asks which search engine to use at the first start, with none chosen beforehand.
 0008-no-partner-codes.patch | Searches carry no partner codes, for any search engine of Mozilla's list.

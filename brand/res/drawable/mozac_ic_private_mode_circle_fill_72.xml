@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon "hat-glasses" of Lucide (https://lucide.dev), unchanged apart from size and colour.
+     SPDX-FileCopyrightText: 2026 Lucide Icons and Contributors
+     SPDX-License-Identifier: ISC -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="@color/mozac_ic_private_mode_circle_fill_72_background_color"
+        android:pathData="M72.00,36.00L71.78,44.41L71.12,49.71L70.02,54.13L68.48,57.94L66.51,61.25L64.11,64.11L61.25,66.51L57.94,68.48L54.13,70.02L49.71,71.12L44.41,71.78L36.00,72.00L27.59,71.78L22.29,71.12L17.87,70.02L14.06,68.48L10.75,66.51L7.89,64.11L5.49,61.25L3.52,57.94L1.98,54.13L0.88,49.71L0.22,44.41L0.00,36.00L0.22,27.59L0.88,22.29L1.98,17.87L3.52,14.06L5.49,10.75L7.89,7.89L10.75,5.49L14.06,3.52L17.87,1.98L22.29,0.88L27.59,0.22L36.00,0.00L44.41,0.22L49.71,0.88L54.13,1.98L57.94,3.52L61.25,5.49L64.11,7.89L66.51,10.75L68.48,14.06L70.02,17.87L71.12,22.29L71.78,27.59z" />
+    <group
+        android:scaleX="1.83333"
+        android:scaleY="1.83333"
+        android:translateX="14"
+        android:translateY="14">
+        <path
+            android:pathData="M14 18a2 2 0 0 0-4 0"
+            android:strokeWidth="2"
+            android:strokeColor="@color/mozac_ic_private_mode_mask_fill"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="m19 11-2.11-6.657a2 2 0 0 0-2.752-1.148l-1.276.61A2 2 0 0 1 12 4H8.5a2 2 0 0 0-1.925 1.456L5 11"
+            android:strokeWidth="2"
+            android:strokeColor="@color/mozac_ic_private_mode_mask_fill"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M2 11h20"
+            android:strokeWidth="2"
+            android:strokeColor="@color/mozac_ic_private_mode_mask_fill"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M14 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0"
+            android:strokeWidth="2"
+            android:strokeColor="@color/mozac_ic_private_mode_mask_fill"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0"
+            android:strokeWidth="2"
+            android:strokeColor="@color/mozac_ic_private_mode_mask_fill"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

@@ -18,7 +18,7 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 ## What we change
 
 <!-- changes -->
-- It has its own name, icon and app id, and Mozilla's names, logos and drawings are taken out.
+- It has its own name, icon and app id, and Mozilla's names, logos and drawings are taken out. Private browsing has a neutral sign.
 - Usage data, crash reports, studies and remote changes by Mozilla are off, and so are the welcome pages that ask about them.
 - Sponsored shortcuts, stories and Mozilla's VPN offer are off.
 - Settings for what is switched off, and Mozilla's choice of app icons, are hidden.

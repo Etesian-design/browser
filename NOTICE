@@ -14,5 +14,15 @@ The icon (brand/res) is the icon of Jelly, the browser of LineageOS: (c) The Lin
 inside the app is the star of that icon in other sizes and colours. The sign of the menu (mozac_ic_app_menu_24.xml) is
 Jelly's too.
 
+The sign for private browsing (brand/res/drawable, mozac_ic_private_mode_*.xml and others) is "hat-glasses" of Lucide:
+Copyright (c) 2026 Lucide Icons and Contributors (https://lucide.dev), ISC License:
+  Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted,
+  provided that the above copyright notice and this permission notice appear in all copies.
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+  INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+  THIS SOFTWARE.
+
 Firefox, Mozilla and their logos are trademarks of the Mozilla Foundation. Etesian Browser and Etesian are not
 officially associated with Mozilla or its products.

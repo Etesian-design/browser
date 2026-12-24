@@ -87,7 +87,9 @@ class EtesianWindow(private val activity: HomeActivity) : DefaultLifecycleObserv
 
     /** Builds the visible page's view again, with the toolbars in their new places. The tabs and the page stay. */
     private fun rebuildPage() {
-        val manager = activity.supportFragmentManager.primaryNavigationFragment?.childFragmentManager ?: return
+        // Not there yet, or gone again, when Android makes the window anew for its new size: nothing to build again.
+        val pages = activity.supportFragmentManager.primaryNavigationFragment?.takeIf { it.isAdded } ?: return
+        val manager = pages.childFragmentManager
         val page: Fragment = manager.primaryNavigationFragment ?: return
         if (manager.isStateSaved || !(page is BaseBrowserFragment || page is HomeFragment)) return
         manager.beginTransaction().detach(page).commitNow()

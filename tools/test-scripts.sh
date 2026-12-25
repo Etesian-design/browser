@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 T=$(mktemp -d); trap 'find "$T" -xdev -depth -delete' EXIT
-unset GITHUB_OUTPUT BROWSER_WORK LOCK
+unset GITHUB_OUTPUT BROWSER_WORK LOCK $(git rev-parse --local-env-vars)
 export GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.org GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.org
 U="$T/up"; R="$T/repo"; fails=0
 check() { if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "FAIL  $1: expected '$3', got '$2'"; fails=1; fi; }
@@ -55,6 +55,9 @@ run() { out=$(cd "$T" && "$R/tools/upstream.sh" "$@" 2>/dev/null) || out="exit=$
 next() { out=$("$R/tools/next-release.sh"); value tag; }
 
 run; check "nothing new" "$(value state)" current
+r remote add origin https://example.org/ours.git
+GIT_DIR="$R/.git" "$R/tools/fetch.sh" --check >/dev/null 2>&1 || true
+check "in a hook, our repository keeps its address" "$(r config remote.origin.url)" https://example.org/ours.git
 check "the first release has Mozilla's number" "$(next)" v20.0
 r tag v20.0
 check "and is made once" "$(next)" ""

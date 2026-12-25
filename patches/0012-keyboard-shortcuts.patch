@@ -1,0 +1,26 @@
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+index 2fde7357d..ce8c90a08 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
+@@ -1364,6 +1364,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
+     }
+ 
+     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
++        if (org.mozilla.fenix.etesian.takesKey(this, event)) return true
+         // The KEYCODE_MENU event is handled here instead of onKeyDown or onKeyUp because
+         // after navigating to another fragment like Settings or Bookmarks, and then back this
+         // key event is somehow getting consumed before it reaches onKeyDown or onKeyUp.
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/perf/HomeActivityRootLinearLayout.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/perf/HomeActivityRootLinearLayout.kt
+index 26c7f1307..dc4cd142f 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/perf/HomeActivityRootLinearLayout.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/perf/HomeActivityRootLinearLayout.kt
+@@ -17,7 +17,8 @@ import org.mozilla.fenix.perf.ProfilerMarkers.MEASURE_LAYOUT_DRAW_MARKER_NAME
+  * A [LinearLayout] that adds profiler markers for various methods. This is intended to be used on the root view of
+  * [HomeActivity]'s view hierarchy to understand global measure/layout events.
+  */
+-class HomeActivityRootLinearLayout(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
++class HomeActivityRootLinearLayout(context: Context, attrs: AttributeSet) :
++    org.mozilla.fenix.etesian.KeysLayout(context, attrs) {
+ 
+     private val profiler: Profiler? = context.components.core.engine.profiler
+ 

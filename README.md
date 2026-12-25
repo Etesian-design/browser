@@ -30,6 +30,7 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 - On a phone, Back, Refresh, Bookmarks and the menu are in a toolbar at the bottom, under the address field.
 - The start page is a list of your own sites in large type, with your bookmarks. No site is put there beforehand.
 - In a desktop window and on a large screen, the address field and the tools are at the top and stay there.
+- A keyboard has the usual shortcuts: Ctrl+T, W, L, R, F, Tab and Shift+Tab. Websites that use these keys themselves don't get them.
 <!-- /changes -->
 
 What works less well than in Firefox:
@@ -88,6 +89,7 @@ tools/build.sh        # the APKs, in work/apk
   search engine is `app/SearchChoice.kt`; what stays in a search address is listed in `feature-search/NoPartnerCodes.kt`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat` and `fix` make a release. `npm install`
   sets up the hook that checks them, and `tools/test-scripts.sh` tests the scripts that the workflows decide with.
+- The keyboard shortcuts: `tools/test-keys.py <emulator>` tries them on an emulator with the app. It closes its tabs.
 - A newer Firefox: `tools/upstream.sh` finds it, checks that the patches apply and writes it into `upstream.lock`.
 
 ## Licence

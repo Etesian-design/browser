@@ -62,7 +62,8 @@ A release has Mozilla's number, so it is plain which security corrections are in
 162.0.2, and `162.0.2-2` is a second one from the same Firefox with a change of our own. Every two hours GitHub looks for
 a new Firefox, and if every patch applies and the build passes its checks, our release follows the same day by itself.
 Each release has an APK for phones (`EtesianBrowser-<version>-arm64.apk`) and one for PCs and emulators (`-x86_64.apk`),
-signed with the Etesian app key, with a SHA-256 file beside each.
+signed with the Etesian app key, with a SHA-256 file beside each. The two `-rom.zip` files are the same app for the
+Etesian ROM, which needs its libraries uncompressed; there is no reason to download them for a phone.
 
 ## Building
 

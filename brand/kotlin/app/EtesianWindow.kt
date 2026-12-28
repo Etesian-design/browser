@@ -35,9 +35,11 @@ class EtesianWindow(private val activity: HomeActivity) : DefaultLifecycleObserv
     private data class Shape(val desktop: Boolean, val wide: Boolean, val tall: Boolean)
 
     private var shape = measure()
+    private val strip = EtesianGestureStrip(activity)
 
     override fun onCreate(owner: LifecycleOwner) {
         apply(shape)
+        strip.start()
         val configuration = Consumer<Configuration> { follow() }
         val multiWindow = Consumer<MultiWindowModeChangedInfo> { follow() }
         activity.addOnConfigurationChangedListener(configuration)
@@ -66,6 +68,8 @@ class EtesianWindow(private val activity: HomeActivity) : DefaultLifecycleObserv
     private fun apply(shape: Shape) {
         desktop = shape.desktop
         wide = shape.wide
+        upright = shape.tall && !shape.wide
+        strip.update()
     }
 
     private fun measure(): Shape {
@@ -117,6 +121,11 @@ class EtesianWindow(private val activity: HomeActivity) : DefaultLifecycleObserv
 
         @Volatile
         internal var wide = false
+            private set
+
+        /** Tall and narrow, as a phone held upright: the only shape in which the tools have a bar of their own. */
+        @Volatile
+        internal var upright = false
             private set
     }
 }

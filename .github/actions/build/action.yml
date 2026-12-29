@@ -5,7 +5,7 @@ name: Build
 description: Fetches Firefox's source, applies the patches and builds the release APKs into work/apk
 inputs:
   version:
-    description: Our version, for the About page (empty is Mozilla's)
+    description: Our version, for the app and its About page (empty is Mozilla's)
     default: ''
   unsigned:
     description: "'true': not signed at all, for tools/sign.sh"

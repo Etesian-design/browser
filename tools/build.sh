@@ -22,11 +22,12 @@ if [ -z "$PLAIN" ]; then
     brand=(--init-script "$HERE/brand/brand.gradle")
 fi
 cd "$SRC/mobile/android/fenix"
+# The app calls itself what its release is called (162.0.2-3): app stores tell from that whether it is the newest.
 # Upstream's settings for a machine with 16 GB, with a smaller heap so that the Kotlin compiler fits beside it.
 "$SRC/gradlew" --no-daemon --max-workers="${WORKERS:-4}" \
     -Dorg.gradle.jvmargs="-Xmx${HEAP:-6g} -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -XX:ReservedCodeCacheSize=512m" \
     -Pkotlin.compiler.execution.strategy=in-process \
-    "${brand[@]}" -PversionName="$version" "$@" :app:assembleRelease
+    "${brand[@]}" -PversionName="${BROWSER_VERSION:-$version}" "$@" :app:assembleRelease
 mkdir -p "$WORK/apk"
 cp "$OBJ"/gradle/build/mobile/android/fenix/app/outputs/apk/release/*.apk "$WORK/apk/"
 ls -l "$WORK/apk"

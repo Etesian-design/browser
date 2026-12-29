@@ -1,5 +1,5 @@
 diff --git a/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt b/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
-index 2e1e37543..ba5bbed17 100644
+index 2e1e3754..ba5bbed1 100644
 --- a/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
 +++ b/mobile/android/android-components/components/browser/state/src/main/java/mozilla/components/browser/state/state/SearchState.kt
 @@ -90,21 +90,7 @@ val SearchState.selectedOrDefaultSearchEngine: SearchEngine?
@@ -26,7 +26,7 @@ index 2e1e37543..ba5bbed17 100644
      }
  
 diff --git a/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt b/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
-index 79b71e336..017bb6165 100644
+index 79b71e33..017bb616 100644
 --- a/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
 +++ b/mobile/android/android-components/components/feature/intent/src/main/java/mozilla/components/feature/intent/processing/TabIntentProcessor.kt
 @@ -177,10 +177,8 @@ class TabIntentProcessor(
@@ -43,7 +43,7 @@ index 79b71e336..017bb6165 100644
          }
          return true
 diff --git a/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt b/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
-index 881622994..5a71f4d60 100644
+index 88162299..5a71f4d6 100644
 --- a/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
 +++ b/mobile/android/android-components/components/feature/search/src/main/java/mozilla/components/feature/search/SearchUseCases.kt
 @@ -79,6 +79,7 @@ class SearchUseCases(
@@ -65,7 +65,7 @@ index 881622994..5a71f4d60 100644
              }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
-index 7da500bd7..5beb78d06 100644
+index 7da500bd..5beb78d0 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/HomeActivity.kt
 @@ -688,6 +688,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
@@ -77,7 +77,7 @@ index 7da500bd7..5beb78d06 100644
  
          addAboutHomeBinding(lifecycle)
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
-index 6d425f1a1..f0d1a5803 100644
+index 6d425f1a..e633045f 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
 @@ -320,7 +320,7 @@ class Core(
@@ -89,8 +89,18 @@ index 6d425f1a1..f0d1a5803 100644
          } else {
              MozillaLocationService(context, client, BuildConfig.MLS_TOKEN)
          }
+@@ -781,7 +781,8 @@ class Core(
+ 
+         return SearchEngineSelectorConfig(
+             appName = SearchApplicationName.FIREFOX_ANDROID,
+-            appVersion = context.appVersionName,
++            // Etesian: Mozilla's own number, without our "-2"
++            appVersion = context.appVersionName.substringBefore('-'),
+             deviceType = deviceType,
+             experiment = "",
+             updateChannel = updateChannel,
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
-index 0cb787fdb..bff10d6da 100644
+index 0cb787fd..bff10d6d 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/usecases/FenixBrowserUseCases.kt
 @@ -68,7 +68,12 @@ class FenixBrowserUseCases(
@@ -108,7 +118,7 @@ index 0cb787fdb..bff10d6da 100644
              if (newTab) {
                  tabsUseCases.addTab.invoke(
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
-index 16d5ea1e2..f3ff76c44 100644
+index 16d5ea1e..f3ff76c4 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProcessor.kt
 @@ -44,6 +44,10 @@ class SpeechProcessingIntentProcessor(
@@ -123,7 +133,7 @@ index 16d5ea1e2..f3ff76c44 100644
          }
  
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
-index a9275fd96..84e83bff8 100644
+index a9275fd9..84e83bff 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
 @@ -366,7 +366,7 @@ class BrowserToolbarMiddleware(

@@ -122,6 +122,7 @@ fun EtesianNavigationBar(
     val screen = LocalConfiguration.current
     val cell = (min(screen.screenWidthDp, screen.screenHeightDp) * CELL).coerceAtLeast(BUTTON_SIZE.toFloat()).dp
     val context = LocalContext.current
+    InPlaceOfThePhonesToolbar(context.activity())
     val interact: (BrowserToolbarEvent) -> Unit = { event ->
         if (event is EtesianToolbarEvent) context.activity()?.let(event::run) else onInteraction(event)
     }

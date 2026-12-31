@@ -11,6 +11,9 @@ This page says which ones.
 
 History, bookmarks, passwords, open tabs, cookies and settings are kept in the app, on your phone. Removing the app
 removes them. Pages opened in a private tab leave no history or cookies behind once all private tabs are closed.
+If the backup of your phone is on, it takes bookmarks, history, shortcuts, search engines and settings, but only where the
+phone encrypts the backup before it leaves. Passwords, cards, cookies, open tabs and a Mozilla account are never in it.
+Where the backup goes is up to you and your phone.
 If the app crashes, it keeps a report in its own storage on the phone. It is not sent.
 
 ## The pages you open

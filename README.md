@@ -31,6 +31,7 @@ changes in [`patches/`](patches) and the name and icon in [`brand/`](brand). The
 - The start page is a list of your own sites in large type, with your bookmarks. No site is put there beforehand.
 - In a desktop window and on a large screen, the address field and the tools are at the top and stay there.
 - A keyboard has the usual shortcuts: Ctrl+T, W, L, R, F, Tab and Shift+Tab. Websites that use these keys themselves don't get them.
+- The phone's backup can take your bookmarks, history, shortcuts, search engines and settings, only where the phone encrypts it first. Passwords, cards, cookies and the account stay out.
 <!-- /changes -->
 
 What works less well than in Firefox:
